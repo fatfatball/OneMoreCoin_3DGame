@@ -5,34 +5,16 @@
 #include <unordered_map>
 #include <filesystem>
 
+// manage the shaders used in this game.
+// cannot automatically remove the unused shaders
+// the shaders are considered same when using the same VS and PS code files.
+// if any of the files are different, two shaders are considered different and stored seperately in ram
 class ShaderManager {
 private:
 	std::unordered_map<std::string, std::unique_ptr<Shader>> shaders;
 
 	std::string GetCompiledFileFolder() const {
 		return "./shaders/compiled";
-	}
-
-	bool IsShaderFileUpToDate(
-		const std::filesystem::path& VSCodePath,
-		const std::filesystem::path& PSCodePath,
-		const std::filesystem::path& VSFilePath,
-		const std::filesystem::path& PSFilePath) const {
-		// if files are not exist, return false
-		if (!std::filesystem::exists(VSFilePath) || !std::filesystem::exists(PSFilePath)) {
-			return false;
-		}
-
-		auto VSCodeTime = std::filesystem::last_write_time(VSCodePath);
-		auto PSCodeTime = std::filesystem::last_write_time(PSCodePath);
-		auto VSFileTime = std::filesystem::last_write_time(VSFilePath);
-		auto PSFileTime = std::filesystem::last_write_time(PSFilePath);
-		if (VSFileTime >= VSCodeTime && PSFileTime >= PSCodeTime) {
-			return true;
-		}
-		else {
-			return false;
-		}
 	}
 
 public:
@@ -48,20 +30,12 @@ public:
 
 		auto shader = std::make_unique<Shader>();
 		shader->name = name;
-		
-		auto compiledVSPath = shader->GetCompiledPath(GetCompiledFileFolder(), "VS");
-		auto compiledPSPath = shader->GetCompiledPath(GetCompiledFileFolder(), "PS");
 
-		if (IsShaderFileUpToDate(vsPath, psPath, compiledVSPath, compiledPSPath)) {
-			if (!shader->GetCompiledFile(GetCompiledFileFolder())) {
-				if (!shader->CompileFromCode(vsPath, psPath, GetCompiledFileFolder())) {
-					shader->Release();
-					return nullptr;
-				}
+		if (!shader->GetCompiledFile(vsPath, psPath, GetCompiledFileFolder(), vsName, psName)) {
+			if (!shader->CompileFromCode(vsPath, psPath, GetCompiledFileFolder(), vsName, psName)) {
+				shader->Release();
+				return nullptr;
 			}
-		}
-		else {
-			shader->CompileFromCode(vsPath, psPath, GetCompiledFileFolder());
 		}
 
 		shader->Reflect(core);

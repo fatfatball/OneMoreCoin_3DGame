@@ -1,7 +1,7 @@
 #include "Shader.h"
 
 bool Shader::CompileFromCode(const std::string& vertexShaderCode, const std::string& pixelShaderCode,
-	const std::string& compiledFolder) {
+	const std::string& compiledFolder, const std::string& vsName, const std::string& psName) {
 	std::string vertexShaderStr = GetShaderFile(vertexShaderCode);
 	std::string pixelShaderStr = GetShaderFile(pixelShaderCode);
 	ID3DBlob* status;
@@ -20,16 +20,22 @@ bool Shader::CompileFromCode(const std::string& vertexShaderCode, const std::str
 		return false;
 	}
 
-	auto compiledVSPath = GetCompiledPath(compiledFolder, "VS");
-	auto compiledPSPath = GetCompiledPath(compiledFolder, "PS");
+	auto compiledVSPath = GetCompiledPath(compiledFolder, vsName);
+	auto compiledPSPath = GetCompiledPath(compiledFolder, psName);
 	D3DWriteBlobToFile(vertexShader, compiledVSPath.c_str(), TRUE);
 	D3DWriteBlobToFile(pixelShader, compiledPSPath.c_str(), TRUE);
 	return true;
 }
 
-bool Shader::GetCompiledFile(const std::string& compiledFolder) {
-	auto compiledVSPath = GetCompiledPath(compiledFolder, "VS");
-	auto compiledPSPath = GetCompiledPath(compiledFolder, "PS");
+bool Shader::GetCompiledFile(const std::string& vertexShaderCode, const std::string& pixelShaderCode, 
+	const std::string& compiledFolder, const std::string& vsName, const std::string& psName) {
+	auto compiledVSPath = GetCompiledPath(compiledFolder, vsName);
+	auto compiledPSPath = GetCompiledPath(compiledFolder, psName);
+
+	if (!IsShaderFileUpToDate(vertexShaderCode, pixelShaderCode, compiledVSPath, compiledPSPath)) {
+		return false;
+	}
+
 	auto hr = D3DReadFileToBlob(compiledVSPath.c_str(), &vertexShader);
 	if (FAILED(hr)) {
 		return false;
@@ -111,4 +117,26 @@ void Shader::ReflectConstantBuffers(Core* core, ID3DBlob* shader, std::vector<Co
 	}
 
 	reflection->Release();
+}
+
+bool Shader::IsShaderFileUpToDate(
+	const std::filesystem::path& VSCodePath,
+	const std::filesystem::path& PSCodePath,
+	const std::filesystem::path& VSFilePath,
+	const std::filesystem::path& PSFilePath) const {
+	// if files are not exist, return false
+	if (!std::filesystem::exists(VSFilePath) || !std::filesystem::exists(PSFilePath)) {
+		return false;
+	}
+
+	auto VSCodeTime = std::filesystem::last_write_time(VSCodePath);
+	auto PSCodeTime = std::filesystem::last_write_time(PSCodePath);
+	auto VSFileTime = std::filesystem::last_write_time(VSFilePath);
+	auto PSFileTime = std::filesystem::last_write_time(PSFilePath);
+	if (VSFileTime >= VSCodeTime && PSFileTime >= PSCodeTime) {
+		return true;
+	}
+	else {
+		return false;
+	}
 }

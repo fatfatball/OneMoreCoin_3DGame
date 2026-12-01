@@ -7,6 +7,9 @@
 #include <fstream>
 #include <filesystem>
 
+// this class stores a vertex shader and a pixel shader
+// if a valid .cso compiled file exists, this class will load it.
+// when compiling a shader, this class saves the shader files corresponding to the shader code files.
 class Shader {
 public:
 	std::string name; // different shaders should have different names
@@ -26,9 +29,12 @@ public:
 	/// <param name="vertexShaderCode">vertex shader code file path</param>
 	/// <param name="pixelShaderCode">pixel shader code file path</param>
 	/// <param name="compiledFolder">compiled shader folder path</param>
+	/// <param name="vsName">VS shader name</param>
+	/// <param name="psName">PS shader name</param>
 	bool CompileFromCode(const std::string& vertexShaderCode, const std::string& pixelShaderCode, 
-		const std::string& compiledFolder);
-	bool GetCompiledFile(const std::string& compiledFolder);
+		const std::string& compiledFolder, const std::string& vsName, const std::string& psName);
+	bool GetCompiledFile(const std::string& vertexShaderCode, const std::string& pixelShaderCode, 
+		const std::string& compiledFolder, const std::string& vsName, const std::string& psName);
 	/// <summary>
 	/// apply the new values in constant buffer
 	/// </summary>
@@ -36,8 +42,8 @@ public:
 	void Apply(Core* core);
 	void Release();
 
-	std::filesystem::path GetCompiledPath(const std::string& folder, const std::string& stage) const {
-		return std::filesystem::path(folder) / (name + stage + ".cso");
+	std::filesystem::path GetCompiledPath(const std::string& folder, const std::string& filename) const {
+		return std::filesystem::path(folder) / (filename + ".cso");
 	}
 
 private:
@@ -50,4 +56,10 @@ private:
 		buffer << file.rdbuf();
 		return buffer.str();
 	}
+
+	bool IsShaderFileUpToDate(
+		const std::filesystem::path& VSCodePath,
+		const std::filesystem::path& PSCodePath,
+		const std::filesystem::path& VSFilePath,
+		const std::filesystem::path& PSFilePath) const;
 };
