@@ -1,0 +1,36 @@
+#pragma once
+#include "MyMath.h"
+#include <d3d12.h>
+#include <dxgi1_6.h>
+#include <d3dcompiler.h>
+
+#pragma comment(lib, "d3d12")
+#pragma comment(lib, "dxgi")
+#pragma comment(lib, "d3dcompiler.lib")
+
+struct STATIC_VERTEX
+{
+	Vector3 pos;
+	Vector3 normal;
+	Vector4 tangent;
+	float tu;
+	float tv;
+};
+
+class VertexLayoutCache {
+public:
+	static const D3D12_INPUT_LAYOUT_DESC& GetStaticLayout() {
+		static const D3D12_INPUT_ELEMENT_DESC inputLayoutStatic[] = {
+		{ "POSITION" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "NORMAL" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "TANGENT" , 0, DXGI_FORMAT_R32G32B32A32_FLOAT , 0,
+		D3D12_APPEND_ALIGNED_ELEMENT , D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "TEXCOORD" , 0, DXGI_FORMAT_R32G32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		};
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStatic , 4 };
+		return desc;
+	}
+};
