@@ -7,6 +7,8 @@
 #include "ShaderManager.h"
 #include "PSOManager.h"
 #include "TextureManager.h"
+#include "Camera.h"
+#include "MyMath.h"
 
 class StaticMesh {
 public:
@@ -48,15 +50,10 @@ public:
 		time = 0;
 	}
 
-	void Draw(Core* core, const float& dt) {
-		time += dt;
-		Vector3 from = Vector3(11 * cos(time), 5, 11 * sinf(time));
-		Matrix view = Matrix::GetViewMatrix(from, Vector3(0, 1, 0), Vector3(0, 1, 0));
-		Matrix world = Matrix::GetScalingMatrix(0.01f, 0.01f, 0.01f);
-		Matrix projection = Matrix::GetProjectionMatrix(PI / 2.f, 4.f / 3.f, 0.1f, 100.f);
+	void Draw(Core* core, const Camera* camera, Matrix& world) {
+		Matrix view = camera->GetViewMatrix();
+		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
-
-		core->BeginRenderPass();
 
 		for (auto& cb : shader->vsConstantBuffers) {
 			// do something

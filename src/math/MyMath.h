@@ -9,6 +9,7 @@
 #include "Quaternion.h"
 #include "Color.h"
 #include "BezierCurve.h"
+#include <algorithm>
 
 #define PI 3.141592653589793238
 
@@ -25,5 +26,9 @@ public:
 		Color rho(0, 1.0f, 0);
 		Color L(1.0f, 1.0f, 1.0f);
 		return (rho / PI) * L * std::fmax(omega_i.DotProduct(N), 0.f);
+	}
+
+	static float WarpAngle(const float& angle) {
+		return std::remainder<float>(angle, 2 * PI);
 	}
 };

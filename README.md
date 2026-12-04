@@ -10,10 +10,8 @@ The only method to win is just to open the locked door which is not locked from 
 If the player earned 100 coins for some reasons, it would still fail.  
 
 # Current things to do
-1. download and get stb lib into the project.
-2. implement the texture maneger and texture holder class.  
-note that the class structure is not shown in the slides.
-3. get to show the textured boxes on screen.
+1. add the prev stats and cur stats to the BaseObject, so that the Draw function can use the interpolated stats between 2 fixed updates using t.  
+2. figure out a method to interpolate between stats. maybe storing the pos, scale, and rotation, then calculate transform matrix is ok. or maybe storing the tranform matrix and then calculate rotation is better.  
 
 # Future works
 1. implement the object-scene system from the previous objects.

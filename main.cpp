@@ -6,36 +6,76 @@
 #include "TextureManager.h"
 #include "PSOManager.h"
 #include "ShaderManager.h"
+#include "Constants.h"
+#include "Scene.h"
+#include "TestObject.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
+	bool running = true;
 	Window win;
-	win.Create(1024, 768, "MyWindow");
+	win.Create(1280, 720, "MyWindow");
 	Core c;
 	c.Create(win.hwnd, win.width, win.height);
 	ShaderManager shaderManager;
 	PSOManager psoManager;
 	TextureManager textureManager;
+	Scene scene(&c, &win, running);
 
-	StaticMesh staticMesh;
-	staticMesh.Create(&c, "./Models/Containers.gem", &shaderManager, &psoManager, &textureManager);
-	Timer timer;
+	auto testObject = std::make_unique<TestObject>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	scene.AddObject(std::move(testObject));
 
-	while (true) {
-		c.BeginFrame();
+	float frameTime;
+	float frameTimeAccumulator = 0;
+	int frameCounter = 0;
+	float frameTimeCounter = 0;
+	int fpsCount = 0;
 
-		float dt = timer.dt();
-		staticMesh.Draw(&c, dt);
+	Timer loopTimer;
+	while (running) {
+		frameTime = loopTimer.dt();
 
-		win.ProcessMessage();
-		if (win.keys[VK_ESCAPE] == 1) {
-			break;
+#pragma region PerformanceDetect
+		frameTimeCounter += frameTime;
+		if (frameTimeCounter > 1.0f) {
+			fpsCount = frameCounter / frameTimeCounter;
+			frameTimeCounter = 0;
+			frameCounter = 0;
 		}
-		c.FinishFrame();
+		frameCounter += 1;
+#pragma endregion
+		if (frameTime > 0.1f) { // to avoid enormous dt
+			frameTime = 0.1f;
+		}
+		frameTimeAccumulator += frameTime;
+
+		while (frameTimeAccumulator >= FIXED_DELTATIME) {
+			// traverse the fixed_updated objects
+			// store the previous state
+			// update the current state using FIXED_DELTATIME
+			scene.FixedUpdate(FIXED_DELTATIME);
+			frameTimeAccumulator -= FIXED_DELTATIME;
+		}
+		// traverse the objects, update them by frameTime
+		scene.Update(frameTime);
+
+		scene.Draw(frameTimeAccumulator / FIXED_DELTATIME);
+
+		//c.BeginFrame();
+		//c.BeginRenderPass();
+
+		//staticMesh.Draw(&c, frameTime, camera);
+
+		//win.ProcessMessage();
+		//if (win.keys[VK_ESCAPE] == 1) {
+		//	running = false;
+		//}
+		//c.FinishFrame();
 	}
+
 	c.FlushGraphicsQueue();
 
-	staticMesh.CleanUp();
+	//staticMesh.CleanUp();
 	shaderManager.Release();
 	psoManager.Release();
 	textureManager.Release();
