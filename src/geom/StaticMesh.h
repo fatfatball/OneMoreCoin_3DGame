@@ -21,6 +21,10 @@ public:
 	float time;
 	std::vector<std::string> textureFilenames;
 
+	~StaticMesh() {
+		CleanUp();
+	}
+
 	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
 		PSOManager* psos, TextureManager* textures) {
 		GEMLoader::GEMModelLoader loader;

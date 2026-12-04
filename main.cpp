@@ -60,22 +60,10 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 		scene.Update(frameTime);
 
 		scene.Draw(frameTimeAccumulator / FIXED_DELTATIME);
-
-		//c.BeginFrame();
-		//c.BeginRenderPass();
-
-		//staticMesh.Draw(&c, frameTime, camera);
-
-		//win.ProcessMessage();
-		//if (win.keys[VK_ESCAPE] == 1) {
-		//	running = false;
-		//}
-		//c.FinishFrame();
 	}
 
 	c.FlushGraphicsQueue();
 
-	//staticMesh.CleanUp();
 	shaderManager.Release();
 	psoManager.Release();
 	textureManager.Release();
