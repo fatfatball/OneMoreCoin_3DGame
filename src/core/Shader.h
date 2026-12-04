@@ -6,6 +6,7 @@
 #include <sstream>
 #include <fstream>
 #include <filesystem>
+#include <map>
 
 // this class stores a vertex shader and a pixel shader
 // if a valid .cso compiled file exists, this class will load it.
@@ -17,10 +18,11 @@ public:
 	ID3DBlob* pixelShader;
 	std::vector<ConstantBuffer> vsConstantBuffers;
 	std::vector<ConstantBuffer> psConstantBuffers;
+	std::map<std::string, int> textureBindPoints;
 
 	void Reflect(Core* core) {
-		ReflectConstantBuffers(core, vertexShader, vsConstantBuffers);
-		ReflectConstantBuffers(core, pixelShader, psConstantBuffers);
+		ReflectConstantBuffers(core, vertexShader, vsConstantBuffers, false);
+		ReflectConstantBuffers(core, pixelShader, psConstantBuffers, true);
 	}
 
 	/// <summary>
@@ -46,9 +48,12 @@ public:
 		return std::filesystem::path(folder) / (filename + ".cso");
 	}
 
+	// offset so register number in shader matches handle
+	void UpdateTexturePS(Core* core, std::string name, int heapOffset);
+
 private:
 	void ReflectConstantBuffers(Core* core, ID3DBlob* shader,
-		std::vector<ConstantBuffer>& out) const;
+		std::vector<ConstantBuffer>& out, bool isPixelShader);
 
 	std::string GetShaderFile(const std::string& filename) const {
 		std::ifstream file(filename);

@@ -6,21 +6,27 @@
 #include <string>
 #include "ShaderManager.h"
 #include "PSOManager.h"
+#include "TextureManager.h"
 
 class StaticMesh {
 public:
 	std::vector<Mesh*> meshes;
-	Shader* shader;
-	PSOManager* psos;
+	// only recording the pointer, not responsible for releasing it
+	Shader* shader; 
+	PSOManager* psos; 
+	TextureManager* textures;
 	std::string name;
 	float time;
+	std::vector<std::string> textureFilenames;
 
-	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager, PSOManager* psos) {
+	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
+		PSOManager* psos, TextureManager* textures) {
 		GEMLoader::GEMModelLoader loader;
 		std::vector <GEMLoader::GEMMesh> gemmeshes;
 		loader.load(filename, gemmeshes);
 		name = "TestMesh";
 		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
+		this->textures = textures;
 
 		for (int i = 0; i < gemmeshes.size(); ++i) {
 			Mesh* mesh = new Mesh();
@@ -30,7 +36,8 @@ public:
 				memcpy(&v, &gemmeshes[i].verticesStatic[j], sizeof(STATIC_VERTEX));
 				vertices.push_back(v);
 			}
-
+			textureFilenames.push_back(gemmeshes[i].material.find("albedo").getValue());
+			textures->Load(core, textureFilenames.back());
 			mesh->Init(core, vertices, gemmeshes[i].indices);
 			meshes.push_back(mesh);
 		}
@@ -63,6 +70,10 @@ public:
 		shader->Apply(core);
 		psos->Bind(core, name);
 		for (int i = 0; i < meshes.size(); ++i) {
+			int heapOffset = textures->Find(textureFilenames[i]);
+			if (heapOffset >= 0) {
+				shader->UpdateTexturePS(core, "tex", heapOffset);
+			}
 			meshes[i]->Draw(core);
 		}
 	}
@@ -72,9 +83,6 @@ public:
 			meshes[i]->Release();
 			delete meshes[i];
 		}
-
-		if (shader) {
-			shader->Release();
-		}
+		meshes.clear();
 	}
 };

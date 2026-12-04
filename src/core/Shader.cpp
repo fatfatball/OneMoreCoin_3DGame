@@ -79,9 +79,24 @@ void Shader::Release() {
 		pixelShader->Release();
 		pixelShader = nullptr;
 	}
+	textureBindPoints.clear();
 }
 
-void Shader::ReflectConstantBuffers(Core* core, ID3DBlob* shader, std::vector<ConstantBuffer>& out) const {
+void Shader::UpdateTexturePS(Core* core, std::string name, int heapOffset) {
+	auto it = textureBindPoints.find(name);
+	if (it == textureBindPoints.end()) {
+		MessageBoxA(NULL, ("texture " + name + " not found in shader " + this->name).c_str(),
+			"texture not found", 0);
+		return;
+	}
+
+	UINT bindPoint = it->second;
+	D3D12_GPU_DESCRIPTOR_HANDLE handle = core->srvHeap.gpuHandle;
+	handle.ptr = handle.ptr + (UINT64)(heapOffset - bindPoint) * (UINT64)core->srvHeap.incrementSize;
+	core->GetCommandList()->SetGraphicsRootDescriptorTable(2, handle);
+}
+
+void Shader::ReflectConstantBuffers(Core* core, ID3DBlob* shader, std::vector<ConstantBuffer>& out, bool isPixelShader) {
 	// reflect shaders and get details
 	ID3D12ShaderReflection* reflection;
 	HRESULT hr = D3DReflect(shader->GetBufferPointer(), shader->GetBufferSize(), IID_PPV_ARGS(&reflection));
@@ -114,6 +129,17 @@ void Shader::ReflectConstantBuffers(Core* core, ID3DBlob* shader, std::vector<Co
 			totalSize += bufferVariable.size;
 		}
 		out.push_back(buffer);
+	}
+
+	if (isPixelShader) {
+		// find the slots of the textures used in this shader
+		for (int i = 0; i < desc.BoundResources; ++i) {
+			D3D12_SHADER_INPUT_BIND_DESC bindDesc;
+			reflection->GetResourceBindingDesc(i, &bindDesc);
+			if (bindDesc.Type == D3D_SIT_TEXTURE) {
+				textureBindPoints.insert({ bindDesc.Name, bindDesc.BindPoint });
+			}
+		}
 	}
 
 	reflection->Release();

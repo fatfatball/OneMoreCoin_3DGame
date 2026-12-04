@@ -6,6 +6,7 @@
 #include <string>
 #include "MyMath.h"
 
+// only for test
 class Sphere {
 public:
 	Mesh mesh;

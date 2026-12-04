@@ -75,7 +75,7 @@ void Core::Create(const HWND& hwnd, const int& width, const int& height) {
 	for (unsigned int i = 0; i < 2; ++i) {
 		swapchain->GetBuffer(i, IID_PPV_ARGS(&backBuffers[i]));
 		D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
-		rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+		rtvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;
 		device->CreateRenderTargetView(backBuffers[i], &rtvDesc, renderTargetViewHandle);
 		renderTargetViewHandle.ptr += renderTargetViewDescriptorSize;
@@ -332,5 +332,15 @@ void Core::CleanUp() {
 	if (adapter) {
 		adapter->Release();
 		adapter = nullptr;
+	}
+
+	if (srvHeap.heap) {
+		srvHeap.heap->Release();
+		srvHeap.heap = nullptr;
+	}
+
+	if (backBufferHeap) {
+		backBufferHeap->Release();
+		backBufferHeap = nullptr;
 	}
 }

@@ -68,7 +68,7 @@ public:
 		core->GetCommandList()->SetPipelineState(psos[name]);
 	}
 
-	void CleanUp() {
+	void Release() {
 		for (auto& [name, pso] : psos) {
 			if (pso) {
 				pso->Release();

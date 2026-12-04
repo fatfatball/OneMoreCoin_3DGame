@@ -7,6 +7,7 @@
 #include <string>
 #include "Mymath.h"
 
+// only for test
 class Plane {
 public:
 	Mesh mesh;

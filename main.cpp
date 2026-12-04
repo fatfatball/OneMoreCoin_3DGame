@@ -3,7 +3,9 @@
 #include "Window.h"
 #include "Core.h" 
 #include "StaticMesh.h"
-#include "Sphere.h"
+#include "TextureManager.h"
+#include "PSOManager.h"
+#include "ShaderManager.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -13,11 +15,10 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	c.Create(win.hwnd, win.width, win.height);
 	ShaderManager shaderManager;
 	PSOManager psoManager;
+	TextureManager textureManager;
 
 	StaticMesh staticMesh;
-	staticMesh.Create(&c, "./assets/acacia_003.gem", &shaderManager, &psoManager);
-	Sphere sphere;
-	sphere.Create(&c, &shaderManager, &psoManager);
+	staticMesh.Create(&c, "./Models/Containers.gem", &shaderManager, &psoManager, &textureManager);
 	Timer timer;
 
 	while (true) {
@@ -25,7 +26,6 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 
 		float dt = timer.dt();
 		staticMesh.Draw(&c, dt);
-		sphere.Draw(&c, dt);
 
 		win.ProcessMessage();
 		if (win.keys[VK_ESCAPE] == 1) {
@@ -36,7 +36,9 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	c.FlushGraphicsQueue();
 
 	staticMesh.CleanUp();
+	shaderManager.Release();
+	psoManager.Release();
+	textureManager.Release();
 	c.CleanUp();
-
 	DestroyWindow(win.hwnd);
 }

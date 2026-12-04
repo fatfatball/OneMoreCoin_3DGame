@@ -147,6 +147,7 @@
     <ClCompile Include="src\core\ConstantBuffer.cpp" />
     <ClCompile Include="src\core\Core.cpp" />
     <ClCompile Include="src\core\Shader.cpp" />
+    <ClCompile Include="src\core\Texture.cpp" />
     <ClCompile Include="src\core\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -154,6 +155,8 @@
     <ClInclude Include="src\core\ConstantBuffer.h" />
     <ClInclude Include="src\core\Core.h" />
     <ClInclude Include="src\core\GPUFence.h" />
+    <ClInclude Include="src\core\Texture.h" />
+    <ClInclude Include="src\core\TextureManager.h" />
     <ClInclude Include="src\GEMLoader.h" />
     <ClInclude Include="src\math\BezierCurve.h" />
     <ClInclude Include="src\geom\Cube.h" />

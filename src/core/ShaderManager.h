@@ -21,7 +21,7 @@ public:
 	Shader* Load(Core* core, const std::string& vsPath, const std::string& psPath) {
 		std::string vsName = std::filesystem::path(vsPath).stem().string();
 		std::string psName = std::filesystem::path(psPath).stem().string();
-		std::string name = vsName + psName;
+		std::string name = vsName + "_" + psName;
 
 		auto it = shaders.find(name);
 		if (it != shaders.end()) {

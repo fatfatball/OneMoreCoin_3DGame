@@ -7,6 +7,7 @@
 #include "PSOManager.h"
 #include "Mesh.h"
 
+// only for test
 class Cube {
 public:
 	Mesh mesh;
