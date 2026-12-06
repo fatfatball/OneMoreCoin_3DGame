@@ -1,30 +1,43 @@
 #pragma once
 #include "BaseObject.h"
-#include "StaticMesh.h"
 #include "Window.h"
 #include "Core.h"
 #include "Scene.h"
 #include "MyMath.h"
+#include "Sphere.h"
 
 class TestObject : public BaseObject {
 public:
-	StaticMesh staticMesh;
+	Sphere sphere;
 	Core* core;
-	float time;
 
-	TestObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager, TextureManager* textureManager) : BaseObject(windowPtr, scenePtr) {
+	TestObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager) : BaseObject(windowPtr, scenePtr) {
 		this->core = core;
-		staticMesh.Create(core, "./Models/Containers.gem", shaderManager, psoManager, textureManager);
-		time = 0;
-		transform = Matrix::GetScalingMatrix(0.02f, 0.02f, 0.02f);
+		sphere.Create(core, shaderManager, psoManager);
 	}
 
-	void Update(const float& dt) override {
-		time = MyMath::WarpAngle(time + dt);
-		scene->camera.globalPosition = Vector3(11 * cos(time), 5, 11 * sin(time));
+	void FixedUpdate(const float& dt) override {
+		if (window->keys['W'] == 1) {
+			transform.position.z += dt;
+		}
+		if (window->keys['S'] == 1) {
+			transform.position.z -= dt;
+		}
+		if (window->keys['A'] == 1) {
+			transform.position.x -= dt;
+		}
+		if (window->keys['D'] == 1) {
+			transform.position.x += dt;
+		}
+		if (window->keys['Q'] == 1) {
+			transform.rotation = Quaternion(Vector3(0, 1, 0), dt) * transform.rotation;
+		}
+		if (window->keys['E'] == 1) {
+			transform.rotation = Quaternion(Vector3(0, 1, 0), -dt) * transform.rotation;
+		}
 	}
 
-	void Draw(Core* core, const Camera* camera) override {
-		staticMesh.Draw(core, camera, transform);
+	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
+		sphere.Draw(core, camera, renderMatrix);
 	}
 };

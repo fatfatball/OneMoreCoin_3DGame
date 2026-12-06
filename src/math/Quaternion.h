@@ -47,6 +47,8 @@ public:
 	}
 
 	Quaternion operator*(const Quaternion& o) const {
+		// delta * current: rotate in world space
+		// current * delta: rotate in local space
 		return {
 			d * o.a + a * o.d + b * o.c - c * o.b,
 			d * o.b - a * o.c + b * o.d + c * o.a,

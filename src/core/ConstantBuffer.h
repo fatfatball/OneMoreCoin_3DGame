@@ -42,7 +42,7 @@ public:
 	/// </summary>
 	/// <param name="name">value name</param>
 	/// <param name="data">value pointer</param>
-	void Update(std::string name, void* data) {
+	void Update(std::string name, const void* data) {
 		auto it = constantBufferData.find(name);
 		assert(it != constantBufferData.end());
 

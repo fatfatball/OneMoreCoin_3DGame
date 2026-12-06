@@ -18,7 +18,6 @@ public:
 	PSOManager* psos; 
 	TextureManager* textures;
 	std::string name;
-	float time;
 	std::vector<std::string> textureFilenames;
 
 	~StaticMesh() {
@@ -51,10 +50,9 @@ public:
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, meshes[0]->inputLayoutDesc);
-		time = 0;
 	}
 
-	void Draw(Core* core, const Camera* camera, Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) {
 		Matrix view = camera->GetViewMatrix();
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);

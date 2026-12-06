@@ -5,6 +5,7 @@
 #include "Mesh.h"
 #include <string>
 #include "MyMath.h"
+#include "Camera.h"
 
 // only for test
 class Sphere {
@@ -13,12 +14,11 @@ public:
 	Shader* shader;
 	PSOManager* psos;
 	std::string name;
-	float time;
 
 	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos) {
-		int rings = 64;
-		int segments = 64;
-		float radius = 2.f;
+		int rings = 32;
+		int segments = 32;
+		float radius = 1.f;
 		std::vector<STATIC_VERTEX> vertices;
 		std::vector <unsigned int > indices;
 
@@ -53,21 +53,15 @@ public:
 
 		name = "Sphere";
 		mesh.Init(core, vertices, indices);
-		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
+		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, mesh.inputLayoutDesc);
-
-		time = 0;
 	}
 
-	void Draw(Core* core, const float& dt) {
-		time += dt;
-		Vector3 from = Vector3(11 * cos(time), 5, 11 * sinf(time));
-		Matrix view = Matrix::GetViewMatrix(from, Vector3(0, 1, 0), Vector3(0, 1, 0));
-		Matrix world = Matrix(1);
-		world[3] = 3;
-		Matrix projection = Matrix::GetProjectionMatrix(PI / 2.f, 4.f / 3.f, 0.1f, 100.f);
+	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+		Matrix view = camera->GetViewMatrix();
+		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
 
 		core->BeginRenderPass();

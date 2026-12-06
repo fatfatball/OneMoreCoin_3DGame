@@ -28,6 +28,7 @@ public:
 	void FixedUpdate(const float& dt) {
 		for (auto& obj : objects) {
 			if (obj->isActive && !obj->isPendingDestroy) {
+				obj->UpdatePrevStates();
 				obj->FixedUpdate(dt);
 			}
 		}
@@ -60,9 +61,11 @@ public:
 		core->BeginFrame();
 		core->BeginRenderPass();
 
+		Matrix renderMatrix;
 		for (auto& obj : objects) {
 			if (obj->isActive && !obj->isPendingDestroy) {
-				obj->Draw(core, &camera);
+				renderMatrix = obj->GetRenderMatrix(alpha);
+				obj->Draw(core, &camera, renderMatrix);
 			}
 		}
 

@@ -2,7 +2,6 @@
 #include <Windows.h>
 #include "Window.h"
 #include "Core.h" 
-#include "StaticMesh.h"
 #include "TextureManager.h"
 #include "PSOManager.h"
 #include "ShaderManager.h"
@@ -22,7 +21,7 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running);
 
-	auto testObject = std::make_unique<TestObject>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	auto testObject = std::make_unique<TestObject>(&c, &win, &scene, &shaderManager, &psoManager);
 	scene.AddObject(std::move(testObject));
 
 	float frameTime;
