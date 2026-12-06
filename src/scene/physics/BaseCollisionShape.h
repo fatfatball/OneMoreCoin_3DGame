@@ -1,7 +1,14 @@
 #pragma once
 
-class ColissionShape {
+class BasePhysicalObject;
+
+class BaseCollisionShape {
 public:
-	virtual ~ColissionShape() = default;
-	virtual bool CheckCollision(const ColissionShape* other) const = 0;
+	BasePhysicalObject* owner;
+
+	BaseCollisionShape(BasePhysicalObject* owner) {
+		this->owner = owner;
+	}
+
+	virtual bool CheckCollision(BaseCollisionShape* other) const = 0;
 };

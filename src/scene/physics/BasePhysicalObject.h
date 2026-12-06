@@ -2,6 +2,8 @@
 #include "BaseObject.h"
 #include <algorithm>
 #include "MyMath.h"
+#include "BaseCollisionShape.h"
+#include <memory>
 
 struct PhysicalState {
 	Vector3 velocity;
@@ -21,6 +23,7 @@ public:
 	
 	// it needs a collision shape
 	// the collision shape can detect collision with other objects, and can be used to resolve collision.
+	std::unique_ptr<BaseCollisionShape> collisionShape;
 
 	BasePhysicalObject(Window* windowPtr, Scene* scenePtr) : BaseObject(windowPtr, scenePtr) {
 		mass = 1.0f;
@@ -31,7 +34,8 @@ public:
 		isStatic = false;
 	}
 
-	virtual void OnCollision(BasePhysicalObject* other) {}
+	//virtual void OnCollision(BasePhysicalObject* other) {} // this is only for test.
+	virtual void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) {}
 
 	void UpdatePrevStates() override {
 		BaseObject::UpdatePrevStates();

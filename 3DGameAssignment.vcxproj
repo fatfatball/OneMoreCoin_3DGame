@@ -180,10 +180,12 @@
     <ClInclude Include="src\math\Vector4.h" />
     <ClInclude Include="src\math\VectorSpherical.h" />
     <ClInclude Include="src\object\TestPhysicalObject.h" />
+    <ClInclude Include="src\object\TestPhysicalObject2.h" />
     <ClInclude Include="src\scene\BaseObject.h" />
     <ClInclude Include="src\scene\physics\BaseCollisionShape.h" />
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h" />
     <ClInclude Include="src\scene\Constants.h" />
+    <ClInclude Include="src\scene\physics\CollisionShapeSphere.h" />
     <ClInclude Include="src\scene\physics\PhysicsWorld.h" />
     <ClInclude Include="src\scene\Scene.h" />
     <ClInclude Include="src\object\TestObject.h" />

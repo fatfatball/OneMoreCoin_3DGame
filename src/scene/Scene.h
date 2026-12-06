@@ -83,7 +83,7 @@ public:
 		core->FinishFrame();
 	}
 
-	void AddObject(std::unique_ptr<BaseObject> obj) {
+	void AddObject(std::unique_ptr<BaseObject>&& obj) {
 		auto p = obj.get();
 		objects.push_back(std::move(obj));
 		if (auto physObj = dynamic_cast<BasePhysicalObject*>(p)) {

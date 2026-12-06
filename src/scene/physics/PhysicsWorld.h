@@ -26,6 +26,24 @@ public:
 			obj->UpdatePhysicalPosition(dt);
 		}
 
+		// test for the sphere collider.
+		int size = physicalObjects.size();
+		for (int i = 0; i < size; ++i) {
+			if (!physicalObjects[i]->isActive || physicalObjects[i]->isPendingDestroy) {
+				continue;
+			}
+			for (int j = i + 1; j < size; ++j) {
+				if (!physicalObjects[j]->isActive || physicalObjects[j]->isPendingDestroy) {
+					continue;
+				}
+				// test collision check
+				if (physicalObjects[i]->collisionShape->CheckCollision(physicalObjects[j]->collisionShape.get())) {
+					physicalObjects[i]->OnCollision(physicalObjects[j], {}, {});
+					physicalObjects[j]->OnCollision(physicalObjects[i], {}, {});
+				}
+			}
+		}
+
 		// constraints solving, including collision and other.
 		// TODO
 		

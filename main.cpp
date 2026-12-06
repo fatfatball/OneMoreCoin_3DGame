@@ -8,12 +8,14 @@
 #include "Constants.h"
 #include "Scene.h"
 #include "TestPhysicalObject.h"
+#include "TestPhysicalObject2.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
+	SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
 	bool running = true;
 	Window win;
-	win.Create(1280, 720, "MyWindow");
+	win.Create(1920, 1080, "MyWindow");
 	Core c;
 	c.Create(win.hwnd, win.width, win.height);
 	ShaderManager shaderManager;
@@ -23,6 +25,9 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 
 	auto testObject = std::make_unique<TestPhysicalObject>(&c, &win, &scene, &shaderManager, &psoManager);
 	scene.AddObject(std::move(testObject));
+	auto testObject2 = std::make_unique<TestPhysicalObject2>(&c, &win, &scene, &shaderManager, &psoManager);
+	testObject2->TeleportTo({ 5,0,0 });
+	scene.AddObject(std::move(testObject2));
 
 	float frameTime;
 	float frameTimeAccumulator = 0;

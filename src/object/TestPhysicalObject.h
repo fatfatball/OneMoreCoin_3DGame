@@ -3,6 +3,7 @@
 #include "MyMath.h"
 #include "Sphere.h"
 #include "Core.h"
+#include "CollisionShapeSphere.h"
 
 class TestPhysicalObject : public BasePhysicalObject {
 public:
@@ -17,6 +18,7 @@ public:
 		mass = 1.0f;
 		inputForceMagnitude = 10.0f;
 		velocityDamping = 0.5f;
+		collisionShape = std::make_unique<CollisionShapeSphere>(this, 1);
 	}
 
 	void FixedUpdate(const float& dt) override {
@@ -41,5 +43,9 @@ public:
 
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
 		sphere.Draw(core, camera, renderMatrix);
+	}
+
+	void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) override {
+		transform.scale = { 2,2,2 };
 	}
 };

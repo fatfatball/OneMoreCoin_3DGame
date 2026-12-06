@@ -61,4 +61,9 @@ public:
 	Matrix GetRenderMatrix(const float& alpha) const {
 		return Transform::Interpolate(prevTransform, transform, alpha).ToMatrix();
 	}
+
+	void TeleportTo(const Vector3& pos) {
+		transform.position = pos;
+		prevTransform.position = pos;
+	}
 };
