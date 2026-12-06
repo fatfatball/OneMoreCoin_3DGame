@@ -11,7 +11,8 @@ public:
 	Sphere sphere;
 	Core* core;
 
-	TestObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager) : BaseObject(windowPtr, scenePtr) {
+	TestObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager)
+		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
 		sphere.Create(core, shaderManager, psoManager);
 	}

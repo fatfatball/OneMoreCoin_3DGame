@@ -8,7 +8,7 @@
 #include "Mesh.h"
 #include "Camera.h"
 
-// only for test
+// a simple cube, centered at the origin, edge length 2
 class Cube {
 public:
 	Mesh mesh;

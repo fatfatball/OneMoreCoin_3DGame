@@ -45,7 +45,7 @@ public:
 		isPendingDestroy = false;
 	}
 
-	virtual ~BaseObject() {}
+	virtual ~BaseObject() = default;
 
 	virtual void Onstart() {}
 	virtual void FixedUpdate(const float& dt) {}

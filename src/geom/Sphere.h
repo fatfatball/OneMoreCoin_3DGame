@@ -7,7 +7,7 @@
 #include "MyMath.h"
 #include "Camera.h"
 
-// only for test
+// a simple sphere, centered at the origin, radius 1
 class Sphere {
 public:
 	Mesh mesh;

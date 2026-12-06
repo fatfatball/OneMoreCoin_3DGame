@@ -6,14 +6,14 @@
 #include "ShaderManager.h"
 #include <string>
 #include "Mymath.h"
+#include "Camera.h"
 
-// only for test
+// a simple plane, centered at the origin, edge length 2, facing up
 class Plane {
 public:
 	Mesh mesh;
 	Shader* shader;
 	PSOManager* psos;
-	float time;
 	std::string name;
 
 	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos) {
@@ -28,20 +28,15 @@ public:
 		indices.push_back(1); indices.push_back(2); indices.push_back(3);
 		mesh.Init(core, vertices, indices);
 
-		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
+		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, mesh.inputLayoutDesc);
-		time = 0;
 	}
 
-	void Draw(Core* core, const float& dt) {
-		time += dt;
-		Vector3 from = Vector3(11 * cos(time), 5, 11 * sinf(time));
-		Matrix view = Matrix::GetViewMatrix(from, Vector3(0, 1, 0), Vector3(0, 1, 0));
-		Matrix world = Matrix(1);
+	void Draw(Core* core, const Camera* camera, const Matrix& world) {
 		Matrix projection = Matrix::GetProjectionMatrix(PI/2.f, 4.f/3.f, 0.1f, 100.f);
-		Matrix VP = projection.Multiply(view);
+		Matrix VP = projection.Multiply(camera->GetViewMatrix());
 
 		core->BeginRenderPass();
 

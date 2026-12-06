@@ -7,7 +7,7 @@
 #include "ShaderManager.h"
 #include "Constants.h"
 #include "Scene.h"
-#include "TestObject.h"
+#include "TestPhysicalObject.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -21,7 +21,7 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running);
 
-	auto testObject = std::make_unique<TestObject>(&c, &win, &scene, &shaderManager, &psoManager);
+	auto testObject = std::make_unique<TestPhysicalObject>(&c, &win, &scene, &shaderManager, &psoManager);
 	scene.AddObject(std::move(testObject));
 
 	float frameTime;

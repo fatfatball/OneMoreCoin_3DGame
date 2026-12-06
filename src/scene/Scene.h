@@ -5,10 +5,13 @@
 #include "Core.h"
 #include "Camera.h"
 #include "Window.h"
+#include "BasePhysicalObject.h"
+#include "PhysicsWorld.h"
 
 class Scene {
 public:
 	std::vector<std::unique_ptr<BaseObject>> objects;
+	PhysicsWorld physicsWorld; // to manage all physical objects in the scene
 
 	Core* core; // pointer to the core, used for rendering
 	Camera camera; // used for rendering
@@ -27,11 +30,15 @@ public:
 
 	void FixedUpdate(const float& dt) {
 		for (auto& obj : objects) {
-			if (obj->isActive && !obj->isPendingDestroy) {
-				obj->UpdatePrevStates();
-				obj->FixedUpdate(dt);
+			if (!obj->isActive || obj->isPendingDestroy) {
+				continue;
 			}
+			obj->UpdatePrevStates();
+			obj->FixedUpdate(dt);
 		}
+
+		// update physics world here.
+		physicsWorld.FixedUpdate(dt);
 	}
 
 	void Update(const float& dt) {
@@ -53,6 +60,10 @@ public:
 			if (objects[i]->isPendingDestroy) {
 				objects[i]->OnDestroy();
 				objects.erase(objects.begin() + i);
+				// if it's a physical object, remove it from the physics world
+				if (auto physObj = dynamic_cast<BasePhysicalObject*>(objects[i].get())) {
+					physicsWorld.RemovePhysicalObject(physObj);
+				}
 			}
 		}
 	}
@@ -75,6 +86,9 @@ public:
 	void AddObject(std::unique_ptr<BaseObject> obj) {
 		auto p = obj.get();
 		objects.push_back(std::move(obj));
+		if (auto physObj = dynamic_cast<BasePhysicalObject*>(p)) {
+			physicsWorld.AddPhysicalObject(physObj);
+		}
 		p->Onstart();
 	}
 };
