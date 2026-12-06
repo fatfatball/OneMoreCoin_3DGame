@@ -58,12 +58,12 @@ public:
 		int size = objects.size();
 		for (int i = size - 1; i >= 0; --i) {
 			if (objects[i]->isPendingDestroy) {
-				objects[i]->OnDestroy();
-				objects.erase(objects.begin() + i);
 				// if it's a physical object, remove it from the physics world
 				if (auto physObj = dynamic_cast<BasePhysicalObject*>(objects[i].get())) {
 					physicsWorld.RemovePhysicalObject(physObj);
 				}
+				objects[i]->OnDestroy();
+				objects.erase(objects.begin() + i);
 			}
 		}
 	}

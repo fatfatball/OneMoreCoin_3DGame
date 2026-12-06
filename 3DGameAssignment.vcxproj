@@ -185,7 +185,7 @@
     <ClInclude Include="src\scene\physics\BaseCollisionShape.h" />
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h" />
     <ClInclude Include="src\scene\Constants.h" />
-    <ClInclude Include="src\scene\physics\CollisionShapeSphere.h" />
+    <ClInclude Include="src\scene\physics\ShapeSphere.h" />
     <ClInclude Include="src\scene\physics\PhysicsWorld.h" />
     <ClInclude Include="src\scene\Scene.h" />
     <ClInclude Include="src\object\TestObject.h" />

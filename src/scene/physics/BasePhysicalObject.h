@@ -18,7 +18,6 @@ public:
 	float maxSpeed;
 	float maxForce;
 	float velocityDamping; // damping factor for velocity, percent per second
-	bool isFixed; // if true, the object will not be moved by inner constraints, but can still be moved by others.
 	bool isStatic; // if true, the object will not move, but can still collide with other objects
 	
 	// it needs a collision shape
@@ -30,7 +29,6 @@ public:
 		maxSpeed = 1e10f;
 		maxForce = 1e10f;
 		velocityDamping = 1.f;
-		isFixed = false;
 		isStatic = false;
 	}
 
@@ -74,5 +72,14 @@ public:
 	void UpdateVelocity(const float& dt) {
 		// v(t+dt) = [p'(t+dt) - x(t)] / dt 
 		physicState.velocity = (transform.position - prevTransform.position) / dt;
+	}
+
+	float GetInverseMass() const {
+		if (mass < 1e-4f || isStatic) {
+			return 0.f;
+		}
+		else {
+			return 1.f / mass;
+		}
 	}
 };

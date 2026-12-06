@@ -146,7 +146,7 @@
     <ClInclude Include="src\object\TestPhysicalObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\scene\physics\CollisionShapeSphere.h">
+    <ClInclude Include="src\scene\physics\ShapeSphere.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\object\TestPhysicalObject2.h">

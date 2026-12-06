@@ -26,26 +26,45 @@ public:
 			obj->UpdatePhysicalPosition(dt);
 		}
 
-		// test for the sphere collider.
+		// solve constraints
+		// collision
 		int size = physicalObjects.size();
+		BasePhysicalObject* a, * b;
 		for (int i = 0; i < size; ++i) {
-			if (!physicalObjects[i]->isActive || physicalObjects[i]->isPendingDestroy) {
+			a = physicalObjects[i];
+			if (!a->isActive || a->isPendingDestroy || !a->collisionShape) {
 				continue;
 			}
 			for (int j = i + 1; j < size; ++j) {
-				if (!physicalObjects[j]->isActive || physicalObjects[j]->isPendingDestroy) {
+				b = physicalObjects[j];
+				if (!b->isActive || b->isPendingDestroy || !b->collisionShape) {
 					continue;
 				}
-				// test collision check
-				if (physicalObjects[i]->collisionShape->CheckCollision(physicalObjects[j]->collisionShape.get())) {
-					physicalObjects[i]->OnCollision(physicalObjects[j], {}, {});
-					physicalObjects[j]->OnCollision(physicalObjects[i], {}, {});
+				// test the collision 
+				CollisionResult res;
+				if (!a->collisionShape->TestCollision(b->collisionShape.get(), res)) {
+					continue;
 				}
+				if (res.penetration < 1e-4f) {
+					continue;
+				}
+
+				float wA = a->GetInverseMass();
+				float wB = b->GetInverseMass();
+				float wSum = wA + wB;
+				if (wSum < 1e-4f) {
+					continue;
+				}
+
+				//Vector3 correction = res.normal * (res.penetration * stiffness / wSum);
+				Vector3 correction = res.normal * (res.penetration / wSum);
+				a->transform.position -= correction * wA;
+				b->transform.position += correction * wB;
+
+				a->OnCollision(b, res.normal, res.contactPoint);
+				b->OnCollision(a, res.normal * -1, res.contactPoint);
 			}
 		}
-
-		// constraints solving, including collision and other.
-		// TODO
 		
 		for (auto& obj : physicalObjects) {
 			if (!obj->isActive || obj->isPendingDestroy) {
