@@ -21,6 +21,10 @@ public:
 		collisionShape = std::make_unique<ShapeSphere>(this, 1);
 	}
 
+	~TestPhysicalObject() {
+		mesh.CleanUp();
+	}
+
 	void FixedUpdate(const float& dt) override {
 		Vector3 inputForce(0, 0, 0);
 		if (window->keys['W'] == 1) {

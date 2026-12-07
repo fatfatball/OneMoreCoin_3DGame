@@ -25,11 +25,11 @@ public:
 	}
 
 	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
-		PSOManager* psos, TextureManager* textures) {
+		PSOManager* psos, TextureManager* textures, const std::string& name) {
 		GEMLoader::GEMModelLoader loader;
 		std::vector <GEMLoader::GEMMesh> gemmeshes;
 		loader.load(filename, gemmeshes);
-		name = "TestMesh";
+		this->name = name;
 		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
 		this->textures = textures;
 

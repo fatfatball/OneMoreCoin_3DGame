@@ -4,17 +4,24 @@
 #include "Core.h"
 #include "Scene.h"
 #include "MyMath.h"
-#include "Sphere.h"
+#include "AnimatedMesh.h"
 
 class TestObject : public BaseObject {
 public:
-	Sphere sphere;
+	AnimatedMesh mesh;
 	Core* core;
 
-	TestObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager)
+	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
+		ShaderManager* shaderManager, PSOManager* psoManager,
+		TextureManager* textures)
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
-		sphere.Create(core, shaderManager, psoManager);
+		mesh.Create(core, "./Models/TRex.gem", shaderManager, psoManager, textures, "TRexTest");
+		transform.scale = { 0.01f, 0.01f, 0.01f };
+	}
+
+	~TestObject() {
+		mesh.CleanUp();
 	}
 
 	void FixedUpdate(const float& dt) override {
@@ -38,7 +45,11 @@ public:
 		}
 	}
 
+	void Update(const float& dt) override {
+		mesh.Update(dt, "Run");
+	}
+
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
-		sphere.Draw(core, camera, renderMatrix);
+		mesh.Draw(core, camera, renderMatrix);
 	}
 };

@@ -61,6 +61,11 @@ public:
 		inputLayoutDesc = VertexLayoutCache::GetStaticLayout();
 	}
 
+	void Init(Core* core, std::vector <ANIMATED_VERTEX> vertices, std::vector <unsigned int> indices) {
+		Init(core, &vertices[0], sizeof(ANIMATED_VERTEX), vertices.size(), &indices[0], indices.size());
+		inputLayoutDesc = VertexLayoutCache::GetAnimatedLayout();
+	}
+
 	void Draw(Core* core) const {
 		core->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		core->GetCommandList()->IASetVertexBuffers(0, 1, &vbView);

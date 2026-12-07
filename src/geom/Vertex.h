@@ -8,13 +8,22 @@
 #pragma comment(lib, "dxgi")
 #pragma comment(lib, "d3dcompiler.lib")
 
-struct STATIC_VERTEX
-{
+struct STATIC_VERTEX {
 	Vector3 pos;
 	Vector3 normal;
 	Vector4 tangent;
-	float tu;
-	float tv;
+	float tu = 0.f;
+	float tv = 0.f;
+};
+
+struct ANIMATED_VERTEX {
+	Vector3 pos;
+	Vector3 normal;
+	Vector4 tangent;
+	float tu = 0.f;
+	float tv = 0.f;
+	unsigned int bonesIDs[4];
+	float boneWeights[4];
 };
 
 class VertexLayoutCache {
@@ -31,6 +40,26 @@ public:
 		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
 		};
 		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStatic , 4 };
+		return desc;
+	}
+
+	static const D3D12_INPUT_LAYOUT_DESC& GetAnimatedLayout() {
+		// R32G32B32 is less efficient
+		static const D3D12_INPUT_ELEMENT_DESC inputLayoutAnimated[] = {
+		{ "POSITION" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "NORMAL" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "TANGENT" , 0, DXGI_FORMAT_R32G32B32A32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "TEXCOORD" , 0, DXGI_FORMAT_R32G32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "BONEIDS" , 0, DXGI_FORMAT_R32G32B32A32_UINT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "BONEWEIGHTS" , 0, DXGI_FORMAT_R32G32B32A32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		};
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutAnimated , 6 };
 		return desc;
 	}
 };

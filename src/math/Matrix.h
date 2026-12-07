@@ -176,11 +176,27 @@ public:
 		return m;
 	}
 
+	static Matrix GetTranslationMatrix(const Vector3& vec) {
+		Matrix m(1);
+		m[3] = vec.x;
+		m[7] = vec.y;
+		m[11] = vec.z;
+		return m;
+	}
+
 	static Matrix GetScalingMatrix(const float& x, const float& y, const float& z) {
 		Matrix m(1);
 		m[0] = x;
 		m[5] = y;
 		m[10] = z;
+		return m;
+	}
+
+	static Matrix GetScalingMatrix(const Vector3& vec) {
+		Matrix m(1);
+		m[0] = vec.x;
+		m[5] = vec.y;
+		m[10] = vec.z;
 		return m;
 	}
 

@@ -3,6 +3,7 @@
 #include "MyMath.h"
 #include "Cube.h"
 #include "Core.h"
+#include "ShapeSphere.h"
 
 class TestPhysicalObject2 : public BasePhysicalObject {
 public:
@@ -17,6 +18,10 @@ public:
 		velocityDamping = 0.5f;
 		collisionShape = std::make_unique<ShapeSphere>(this, 1);
 		isStatic = true;
+	}
+
+	~TestPhysicalObject2() {
+		mesh.CleanUp();
 	}
 
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
