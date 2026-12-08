@@ -164,6 +164,8 @@
     <ClInclude Include="src\geom\Animation.h" />
     <ClInclude Include="src\geom\AnimationInstance.h" />
     <ClInclude Include="src\geom\AnimationStructs.h" />
+    <ClInclude Include="src\geom\BaseMeshObj.h" />
+    <ClInclude Include="src\geom\Cylinder.h" />
     <ClInclude Include="src\math\BezierCurve.h" />
     <ClInclude Include="src\geom\Cube.h" />
     <ClInclude Include="src\geom\Mesh.h" />
@@ -187,6 +189,7 @@
     <ClInclude Include="src\object\TestPhysicalObject.h" />
     <ClInclude Include="src\object\TestPhysicalObject2.h" />
     <ClInclude Include="src\scene\BaseObject.h" />
+    <ClInclude Include="src\math\MeshAttachment.h" />
     <ClInclude Include="src\scene\physics\BaseCollisionShape.h" />
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h" />
     <ClInclude Include="src\scene\Constants.h" />

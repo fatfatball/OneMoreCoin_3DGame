@@ -61,6 +61,9 @@ public:
 
 		ID3D12PipelineState* pso;
 		HRESULT hr = core->device->CreateGraphicsPipelineState(&desc, IID_PPV_ARGS(&pso));
+		if (FAILED(hr)) {
+			MessageBoxA(NULL, name.c_str(), "pso create error", 0);
+		}
 		psos.insert({ name, pso });
 	}
 

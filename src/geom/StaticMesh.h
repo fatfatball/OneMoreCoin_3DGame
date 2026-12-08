@@ -9,8 +9,9 @@
 #include "TextureManager.h"
 #include "Camera.h"
 #include "MyMath.h"
+#include "BaseMeshObj.h"
 
-class StaticMesh {
+class StaticMesh : public BaseMeshObj {
 public:
 	std::vector<Mesh*> meshes;
 	// only recording the pointer, not responsible for releasing it
@@ -52,7 +53,7 @@ public:
 			shader->pixelShader, meshes[0]->inputLayoutDesc);
 	}
 
-	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
 		Matrix view = camera->GetViewMatrix();
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
@@ -77,7 +78,7 @@ public:
 		}
 	}
 
-	void CleanUp() {
+	void CleanUp() override {
 		for (int i = 0; i < meshes.size(); ++i) {
 			meshes[i]->Release();
 			delete meshes[i];

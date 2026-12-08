@@ -7,17 +7,18 @@
 #include "PSOManager.h"
 #include "Mesh.h"
 #include "Camera.h"
+#include "BaseMeshObj.h"
 
 // a simple cube, centered at the origin, edge length 2
-class Cube {
+class Cube : BaseMeshObj {
 public:
 	Mesh mesh;
 	Shader* shader;
 	PSOManager* psos;
 	std::string name;
 
-	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos) {
-		name = "Cube";
+	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos, const std::string& name) {
+		this->name = name;
 		std::vector<STATIC_VERTEX> vertices;
 		Vector3 p0 = Vector3(-1.0f, -1.0f, -1.0f);
 		Vector3 p1 = Vector3(1.0f, -1.0f, -1.0f);
@@ -72,7 +73,7 @@ public:
 			shader->pixelShader, mesh.inputLayoutDesc);
 	}
 
-	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
 		Matrix view = camera->GetViewMatrix();
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
@@ -93,7 +94,7 @@ public:
 		mesh.Draw(core);
 	}
 	
-	void CleanUp() {
+	void CleanUp() override {
 		mesh.Release();
 	}
 };

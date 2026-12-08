@@ -11,7 +11,7 @@ struct AnimationFrame {
 class AnimationSequence {
 public:
 	std::vector<AnimationFrame> frames;
-	float ticksPerSecond;
+	float ticksPerSecond = 30.f;
 
 	Vector3 Interpolate(const Vector3& p1, const Vector3& p2, const float& t) const {
 		return ((p1 * (1.0f - t)) + (p2 * t));

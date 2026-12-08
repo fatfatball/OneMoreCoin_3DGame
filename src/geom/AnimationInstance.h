@@ -6,7 +6,8 @@ public:
 	Animation* animation;
 	std::string currentAnimation;
 	float t;
-	Matrix matrices[256]; // temp matrices, may overflow
+	Matrix matrices[256]; // skinning matrices, may overflow
+	Matrix boneGlobals[256]; // bone global matrices, to do attached meshes.
 
 	AnimationInstance() {
 		animation = new Animation();
@@ -44,6 +45,7 @@ public:
 		animation->CalcFrame(name, t, frame, interpolationFact);
 		for (int i = 0; i < animation->BonesSize(); ++i) {
 			matrices[i] = animation->InterpolateBoneToGlobal(name, matrices, frame, interpolationFact, i);
+			boneGlobals[i] = matrices[i];
 		}
 		animation->CalcFinalTransforms(matrices);
 	}

@@ -13,7 +13,7 @@ public:
 	TestPhysicalObject2(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager,
 		PSOManager* psoManager) : BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, shaderManager, psoManager);
+		mesh.Create(core, shaderManager, psoManager, "cube2");
 		mass = 1.0f;
 		velocityDamping = 0.5f;
 		collisionShape = std::make_unique<ShapeSphere>(this, 1);

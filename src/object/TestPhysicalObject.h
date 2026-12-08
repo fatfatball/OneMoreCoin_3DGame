@@ -14,7 +14,7 @@ public:
 	TestPhysicalObject(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager,
 		PSOManager* psoManager) : BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, shaderManager, psoManager);
+		mesh.Create(core, shaderManager, psoManager, "cube");
 		mass = 1.0f;
 		inputForceMagnitude = 10.0f;
 		velocityDamping = 0.5f;

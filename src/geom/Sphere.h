@@ -6,16 +6,17 @@
 #include <string>
 #include "MyMath.h"
 #include "Camera.h"
+#include "BaseMeshObj.h"
 
 // a simple sphere, centered at the origin, radius 1
-class Sphere {
+class Sphere : public BaseMeshObj {
 public:
 	Mesh mesh;
 	Shader* shader;
 	PSOManager* psos;
 	std::string name;
 
-	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos) {
+	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos, const std::string& name) {
 		int rings = 32;
 		int segments = 32;
 		float radius = 1.f;
@@ -51,7 +52,7 @@ public:
 			}
 		}
 
-		name = "Sphere";
+		this->name = name;
 		mesh.Init(core, vertices, indices);
 		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
@@ -59,7 +60,7 @@ public:
 			shader->pixelShader, mesh.inputLayoutDesc);
 	}
 
-	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
 		Matrix view = camera->GetViewMatrix();
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
@@ -80,7 +81,7 @@ public:
 		mesh.Draw(core);
 	}
 
-	void CleanUp() {
+	void CleanUp() override {
 		mesh.Release();
 	}
 };

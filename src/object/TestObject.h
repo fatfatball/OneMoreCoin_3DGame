@@ -5,10 +5,13 @@
 #include "Scene.h"
 #include "MyMath.h"
 #include "AnimatedMesh.h"
+#include "Cylinder.h"
+#include "MeshAttachment.h"
 
 class TestObject : public BaseObject {
 public:
 	AnimatedMesh mesh;
+	MeshAttachment attachment;
 	Core* core;
 
 	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
@@ -17,6 +20,11 @@ public:
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
 		mesh.Create(core, "./Models/TRex.gem", shaderManager, psoManager, textures, "TRexTest");
+		auto cylinder = std::make_unique<Cylinder>();
+		cylinder->Create(core, shaderManager, psoManager, "cylinder");
+		attachment.attachmentOffset.scale = { 0.5f, 0.5f, 0.5f };
+		attachment.attachmentOffset.position = { 0,2,0 };
+		attachment.Create(std::move(cylinder));
 		transform.scale = { 0.01f, 0.01f, 0.01f };
 	}
 
@@ -51,5 +59,7 @@ public:
 
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
 		mesh.Draw(core, camera, renderMatrix);
+		Matrix attachmentMatrix = attachment.GetAttachmentMatrix(renderMatrix, mesh.GetBoneAttachmentMatrix("Jaw"));
+		attachment.Draw(core, camera, attachmentMatrix);
 	}
 };

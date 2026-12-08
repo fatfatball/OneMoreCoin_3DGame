@@ -12,8 +12,8 @@ public:
 		animations[name].CalcFrame(t, frame, interpolationFact);
 	}
 
-	Matrix InterpolateBoneToGlobal(std::string name, Matrix* matrices, int baseFrame, float
-		interpolationFact, int boneIndex) {
+	Matrix InterpolateBoneToGlobal(const std::string name, const Matrix* matrices, const int baseFrame,
+		const float interpolationFact, const int boneIndex) {
 		return animations[name].InterpolateBoneToGlobal(matrices, baseFrame,
 			interpolationFact, &skeleton, boneIndex);
 	}

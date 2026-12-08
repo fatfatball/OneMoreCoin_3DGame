@@ -12,7 +12,7 @@ public:
 	float farPlane;
 
 	Camera() {
-		globalPosition = Vector3(0, 2, -7);
+		globalPosition = Vector3(0, 5, -7);
 		target = Vector3(0, 0, 0);
 		up = Vector3(0, 1, 0);
 		fov = 104.5f * PI / 180.f;

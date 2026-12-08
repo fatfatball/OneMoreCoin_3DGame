@@ -7,9 +7,10 @@
 #include <string>
 #include "Mymath.h"
 #include "Camera.h"
+#include "BaseMeshObj.h"
 
 // a simple plane, centered at the origin, edge length 2, facing up
-class Plane {
+class Plane : public BaseMeshObj {
 public:
 	Mesh mesh;
 	Shader* shader;
@@ -34,7 +35,7 @@ public:
 			shader->pixelShader, mesh.inputLayoutDesc);
 	}
 
-	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
 		Matrix projection = Matrix::GetProjectionMatrix(PI/2.f, 4.f/3.f, 0.1f, 100.f);
 		Matrix VP = projection.Multiply(camera->GetViewMatrix());
 
@@ -54,7 +55,7 @@ public:
 		mesh.Draw(core);
 	}
 
-	void CleanUp() {
+	void CleanUp() override {
 		mesh.Release();
 	}
 };

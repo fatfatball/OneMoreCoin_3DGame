@@ -9,9 +9,11 @@
 #include "PSOManager.h"
 #include "TextureManager.h"
 #include "Camera.h"
+#include <unordered_map>
 #include "MyMath.h"
+#include "BaseMeshObj.h"
 
-class AnimatedMesh {
+class AnimatedMesh : public BaseMeshObj {
 public:
 	std::vector<Mesh*> meshes;
 	AnimationInstance instance;
@@ -20,6 +22,7 @@ public:
 	std::string name;
 	Shader* shader;
 	std::vector<std::string> textureFilenames;
+	std::unordered_map<std::string, int> boneNameIndex;
 
 	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
 		PSOManager* psos, TextureManager* textures, const std::string& name) {
@@ -53,6 +56,7 @@ public:
 			memcpy(&bone.offset, &gemanimation.bones[i].offset, 16 * sizeof(float));
 			bone.parentIndex = gemanimation.bones[i].parentIndex;
 			instance.animation->skeleton.bones.push_back(bone);
+			boneNameIndex[bone.name] = i;
 		}
 
 		for (int i = 0; i < gemanimation.animations.size(); ++i) {
@@ -77,7 +81,11 @@ public:
 			}
 			instance.animation->animations.insert({ name, aseq });
 		}
-		instance.animation->skeleton.globalInverse = Matrix(1);
+		Matrix globalInverse;
+		for (int i = 0; i < 16; ++i) {
+			globalInverse[i] = gemanimation.globalInverse.m[i];
+		}
+		instance.animation->skeleton.globalInverse = globalInverse;
 
 		// create pso
 		this->psos = psos;
@@ -90,7 +98,7 @@ public:
 		instance.Update(animName, dt);
 	}
 
-	void Draw(Core* core, const Camera* camera, const Matrix& world) {
+	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
 		Matrix view = camera->GetViewMatrix();
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
@@ -116,7 +124,30 @@ public:
 		}
 	}
 
-	void CleanUp() {
+	int GetBoneIndex(const std::string& name) const {
+		auto it = boneNameIndex.find(name);
+		if (it == boneNameIndex.end()) {
+			return -1;
+		}
+
+		else return it->second;
+	}
+
+	/// <summary>
+	/// gets the bone's local transform, needs to be used like:
+	/// attachmentTransform * boneTransform * attachmentOffset
+	/// </summary>
+	/// <param name="name">bone name</param>
+	/// <returns>the bone's local transform</returns>
+	Matrix GetBoneAttachmentMatrix(const std::string& name) const {
+		int index = GetBoneIndex(name);
+		if (index < 0) {
+			return Matrix(1);
+		}
+		return instance.boneGlobals[index];
+	}
+
+	void CleanUp() override {
 		for (int i = 0; i < meshes.size(); ++i) {
 			meshes[i]->Release();
 			delete meshes[i];
