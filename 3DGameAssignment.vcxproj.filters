@@ -36,6 +36,12 @@
     <ClCompile Include="src\geom\AnimationSequence.h">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\geom\BaseAnimationState.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\geom\AnimationController.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Window.h">

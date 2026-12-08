@@ -7,12 +7,43 @@
 #include "AnimatedMesh.h"
 #include "Cylinder.h"
 #include "MeshAttachment.h"
+#include "AnimationController.h"
+#include "BaseAnimationState.h"
+
+class RunState : public BaseAnimationState {
+public:
+	RunState(AnimationController* c) : BaseAnimationState(c) {
+		stateName = "Run";
+		animationName = "Run";
+		isLoop = true;
+		speed = 1.0f;
+
+		AddTransition("Idle", [](const AnimationController* c) {
+			return !c->GetBool("isMoving");
+			}, 0);
+	}
+};
+
+class IdleState : public BaseAnimationState {
+public:
+	IdleState(AnimationController* c) : BaseAnimationState(c) {
+		stateName = "Idle";
+		animationName = "Idle";
+		isLoop = true;
+		speed = 1.0f;
+
+		AddTransition("Run", [](const AnimationController* c) {
+			return c->GetBool("isMoving");
+			}, 0);
+	}
+};
 
 class TestObject : public BaseObject {
 public:
 	AnimatedMesh mesh;
 	MeshAttachment attachment;
 	Core* core;
+	AnimationController animController;
 
 	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
 		ShaderManager* shaderManager, PSOManager* psoManager,
@@ -20,6 +51,12 @@ public:
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
 		mesh.Create(core, "./Models/TRex.gem", shaderManager, psoManager, textures, "TRexTest");
+		animController.Create(&mesh);
+		animController.AddState(std::make_unique<RunState>(&animController));
+		animController.AddState(std::make_unique<IdleState>(&animController));
+		animController.SetInitialState("Idle");
+		animController.SetBool("isMoving", false);
+
 		auto cylinder = std::make_unique<Cylinder>();
 		cylinder->Create(core, shaderManager, psoManager, "cylinder");
 		attachment.attachmentOffset.scale = { 0.5f, 0.5f, 0.5f };
@@ -33,17 +70,22 @@ public:
 	}
 
 	void FixedUpdate(const float& dt) override {
+		bool isMoving = false;
 		if (window->keys['W'] == 1) {
 			transform.position.z += dt;
+			isMoving = true;
 		}
 		if (window->keys['S'] == 1) {
 			transform.position.z -= dt;
+			isMoving = true;
 		}
 		if (window->keys['A'] == 1) {
 			transform.position.x -= dt;
+			isMoving = true;
 		}
 		if (window->keys['D'] == 1) {
 			transform.position.x += dt;
+			isMoving = true;
 		}
 		if (window->keys['Q'] == 1) {
 			transform.rotation = Quaternion(Vector3(0, 1, 0), dt) * transform.rotation;
@@ -51,10 +93,12 @@ public:
 		if (window->keys['E'] == 1) {
 			transform.rotation = Quaternion(Vector3(0, 1, 0), -dt) * transform.rotation;
 		}
+		animController.SetBool("isMoving", isMoving);
+		animController.FixedUpdate(dt);
 	}
 
 	void Update(const float& dt) override {
-		mesh.Update(dt, "Run");
+		animController.Update(dt);
 	}
 
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {

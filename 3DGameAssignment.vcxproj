@@ -149,7 +149,9 @@
     <ClCompile Include="src\core\Shader.cpp" />
     <ClCompile Include="src\core\Texture.cpp" />
     <ClCompile Include="src\core\Window.cpp" />
+    <ClCompile Include="src\geom\AnimationController.h" />
     <ClCompile Include="src\geom\AnimationSequence.h" />
+    <ClCompile Include="src\geom\BaseAnimationState.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Barrier.h" />
