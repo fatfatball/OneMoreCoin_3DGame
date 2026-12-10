@@ -1,6 +1,5 @@
 #pragma once
 #include "BasePhysicalObject.h"
-#include "MyMath.h"
 #include "Cube.h"
 #include "Core.h"
 #include "ShapeSphere.h"

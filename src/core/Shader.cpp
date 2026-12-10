@@ -115,6 +115,11 @@ void Shader::ReflectConstantBuffers(Core* core, ID3DBlob* shader, std::vector<Co
 		ID3D12ShaderReflectionConstantBuffer* constantBuffer = reflection->GetConstantBufferByIndex(i);
 		D3D12_SHADER_BUFFER_DESC cbDesc;
 		constantBuffer->GetDesc(&cbDesc);
+
+		if (std::string(cbDesc.Name) == "LightingBuffer") {
+			continue;
+		}
+
 		buffer.Create(core, cbDesc.Size);
 		buffer.name = cbDesc.Name;
 		unsigned int totalSize = 0;

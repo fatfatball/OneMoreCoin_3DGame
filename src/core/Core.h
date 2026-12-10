@@ -5,6 +5,7 @@
 #include <vector>
 #include "Barrier.h"
 #include "GPUFence.h"
+#include "Lighting.h"
 
 #pragma comment(lib, "d3d12")
 #pragma comment(lib, "dxgi")
@@ -108,6 +109,8 @@ public:
 	int FrameIndex() {
 		return swapchain->GetCurrentBackBufferIndex();
 	}
+
+	void SetLighting(const LightingConstants& constants);
 
 	void CleanUp();
 };

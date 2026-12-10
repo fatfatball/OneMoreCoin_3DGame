@@ -24,16 +24,11 @@ public:
 	std::vector<std::string> textureFilenames;
 	std::unordered_map<std::string, int> boneNameIndex;
 
-	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
-		PSOManager* psos, TextureManager* textures, const std::string& name) {
+	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
 		GEMLoader::GEMModelLoader loader;
 		std::vector <GEMLoader::GEMMesh> gemmeshes;
 		GEMLoader::GEMAnimation gemanimation;
 		loader.load(filename, gemmeshes, gemanimation);
-
-		// compile shader
-		shader = shaderManager->Load(core, "./shaders/AnimatedVS.txt", "./shaders/MeshPixelShader.txt");
-		this->textures = textures;
 
 		for (int i = 0; i < gemmeshes.size(); ++i) {
 			Mesh* mesh = new Mesh();
@@ -86,7 +81,14 @@ public:
 			globalInverse[i] = gemanimation.globalInverse.m[i];
 		}
 		instance.animation->skeleton.globalInverse = globalInverse;
+	}
 
+	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
+		PSOManager* psos, TextureManager* textures, const std::string& name) {
+		LoadMesh(core, filename, textures);
+
+		shader = shaderManager->Load(core, "./shaders/AnimatedVS.txt", "./shaders/MeshPixelShader.txt");
+		this->textures = textures;
 		// create pso
 		this->psos = psos;
 		this->name = name;

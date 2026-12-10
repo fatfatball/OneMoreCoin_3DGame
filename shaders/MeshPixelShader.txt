@@ -1,6 +1,12 @@
 Texture2D tex : register(t0);
 SamplerState samplerLinear : register(s0);
 
+cbuffer LightingBuffer : register(b1) {
+	float4 sunDirectionIntensity;
+	float4 sunColor;
+	float4 skyColorIntensity;
+};
+
 struct PS_INPUT {
 	float4 Pos : SV_POSITION;
 	float3 Normal : NORMAL;
@@ -9,6 +15,15 @@ struct PS_INPUT {
 };
 
 float4 PS(PS_INPUT input) : SV_Target0 {
-	float4 color = tex.Sample(samplerLinear, input.TexCoords);
-	return float4(color.rgb, 1.0);
+	float4 albedo = tex.Sample(samplerLinear, input.TexCoords);
+
+	float3 normal = normalize(input.Normal);
+	float3 lightDir = normalize(sunDirectionIntensity.xyz);
+	float NdotL = saturate(dot(normal, lightDir));
+	float3 sun = sunColor.rgb * (NdotL * sunDirectionIntensity.w);
+
+	float3 ambient = skyColorIntensity.rgb * skyColorIntensity.w;
+
+	float3 lit = albedo.rgb * (sun + ambient);
+	return float4(lit.rgb, 1.0);
 }

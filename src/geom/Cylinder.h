@@ -15,13 +15,13 @@ public:
 	Shader* shader;
 	PSOManager* psos;
 	std::string name;
+	int segments;
 
-	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos,
-		const std::string& name, const int& segments = 32) {
+	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) {
 		float halfHeight = 1.f;
 		float radius = 1.f;
 		std::vector<STATIC_VERTEX> vertices;
-		std::vector <unsigned int > indices;
+		std::vector<unsigned int> indices;
 
 #pragma region MeshDefine
 		for (int i = 0; i <= segments; ++i) {
@@ -136,9 +136,14 @@ public:
 			indices.push_back(i1);
 		}
 #pragma endregion
-
-		this->name = name;
 		mesh.Init(core, vertices, indices);
+	}
+
+	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos,
+		const std::string& name, const int& segments = 32) {
+		this->segments = segments;
+		LoadMesh(core, "", nullptr);
+		this->name = name;
 		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,

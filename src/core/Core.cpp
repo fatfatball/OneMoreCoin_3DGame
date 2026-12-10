@@ -160,6 +160,15 @@ void Core::Create(const HWND& hwnd, const int& width, const int& height) {
 	rootParameterTex.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
 	parameters.push_back(rootParameterTex);
 
+	// lightning params
+	D3D12_ROOT_PARAMETER rootParameterLighting;
+	rootParameterLighting.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
+	rootParameterLighting.Descriptor.ShaderRegister = 1; // Register(b1)
+	rootParameterLighting.Descriptor.RegisterSpace = 0;
+	rootParameterLighting.Constants.Num32BitValues = 12;
+	rootParameterLighting.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
+	parameters.push_back(rootParameterLighting);
+
 	// texture sampler descriptor heap s0
 	D3D12_STATIC_SAMPLER_DESC staticSampler = {};
 	staticSampler.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
@@ -261,6 +270,10 @@ void Core::UploadResource(ID3D12Resource* dstResource, const void* data, unsigne
 	RunCommandList();
 	FlushGraphicsQueue();
 	uploadBuffer->Release();
+}
+
+void Core::SetLighting(const LightingConstants& constants) {
+	GetCommandList()->SetGraphicsRoot32BitConstants(3, 12, &constants, 0);
 }
 
 void Core::CleanUp() {

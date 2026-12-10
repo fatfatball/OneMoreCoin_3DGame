@@ -7,6 +7,7 @@
 #include "Window.h"
 #include "BasePhysicalObject.h"
 #include "PhysicsWorld.h"
+#include "Lighting.h"
 
 class Scene {
 public:
@@ -17,6 +18,8 @@ public:
 	Camera camera; // used for rendering
 	Window* window;
 	bool& running;
+
+	Lighting light;
 
 	Scene(Core* core, Window* window, bool& running) : core(core), window(window), running(running) {
 		camera = Camera();
@@ -71,6 +74,8 @@ public:
 	void Draw(const float& alpha) {
 		core->BeginFrame();
 		core->BeginRenderPass();
+
+		core->SetLighting(light.BuildLightingConstants());
 
 		Matrix renderMatrix;
 		for (auto& obj : objects) {

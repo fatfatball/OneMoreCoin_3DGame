@@ -16,7 +16,7 @@ public:
 	PSOManager* psos;
 	std::string name;
 
-	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos, const std::string& name) {
+	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
 		int rings = 32;
 		int segments = 32;
 		float radius = 1.f;
@@ -51,9 +51,11 @@ public:
 				indices.push_back(next + 1);
 			}
 		}
-
-		this->name = name;
 		mesh.Init(core, vertices, indices);
+	}
+
+	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos, const std::string& name) {
+		this->name = name;
 		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,

@@ -140,7 +140,7 @@
     <ClInclude Include="src\scene\Scene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\object\TestObject.h">
+    <ClInclude Include="src\object\TestInstancingObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h">
@@ -180,6 +180,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\geom\BaseMeshObj.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\geom\InstancingStaticMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\object\TestAnimatedMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\object\TestObject.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\Lighting.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

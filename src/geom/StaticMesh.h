@@ -25,18 +25,14 @@ public:
 		CleanUp();
 	}
 
-	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
-		PSOManager* psos, TextureManager* textures, const std::string& name) {
+	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
 		GEMLoader::GEMModelLoader loader;
-		std::vector <GEMLoader::GEMMesh> gemmeshes;
+		std::vector<GEMLoader::GEMMesh> gemmeshes;
 		loader.load(filename, gemmeshes);
-		this->name = name;
-		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
-		this->textures = textures;
 
 		for (int i = 0; i < gemmeshes.size(); ++i) {
 			Mesh* mesh = new Mesh();
-			std::vector <STATIC_VERTEX> vertices;
+			std::vector<STATIC_VERTEX> vertices;
 			for (int j = 0; j < gemmeshes[i].verticesStatic.size(); ++j) {
 				STATIC_VERTEX v;
 				memcpy(&v, &gemmeshes[i].verticesStatic[j], sizeof(STATIC_VERTEX));
@@ -47,7 +43,28 @@ public:
 			mesh->Init(core, vertices, gemmeshes[i].indices);
 			meshes.push_back(mesh);
 		}
+	}
 
+	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
+		PSOManager* psos, TextureManager* textures, const std::string& name) {
+		LoadMesh(core, filename, textures);
+
+		this->textures = textures;
+		this->name = name;
+		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/MeshPixelShader.txt");
+		this->psos = psos;
+		psos->CreatePSO(core, name, shader->vertexShader,
+			shader->pixelShader, meshes[0]->inputLayoutDesc);
+	}
+
+	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
+		PSOManager* psos, TextureManager* textures, const std::string& name,
+		const std::string& VSPath, const std::string& PSPath) {
+		LoadMesh(core, filename, textures);
+
+		this->textures = textures;
+		this->name = name;
+		shader = shaderManager->Load(core, VSPath, PSPath);
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, meshes[0]->inputLayoutDesc);

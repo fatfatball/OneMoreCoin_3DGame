@@ -17,9 +17,8 @@ public:
 	PSOManager* psos;
 	std::string name;
 
-	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos) {
-		name = "Plane";
-		std::vector <STATIC_VERTEX> vertices;
+	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
+		std::vector<STATIC_VERTEX> vertices;
 		vertices.push_back(Mesh::AddVertex(Vector3(-1, 0, -1), Vector3(0, 1, 0), 0, 0));
 		vertices.push_back(Mesh::AddVertex(Vector3(1, 0, -1), Vector3(0, 1, 0), 1, 0));
 		vertices.push_back(Mesh::AddVertex(Vector3(-1, 0, 1), Vector3(0, 1, 0), 0, 1));
@@ -28,7 +27,12 @@ public:
 		indices.push_back(2); indices.push_back(1); indices.push_back(0);
 		indices.push_back(1); indices.push_back(2); indices.push_back(3);
 		mesh.Init(core, vertices, indices);
+	}
 
+	void Create(Core* core, ShaderManager* shaderManager, PSOManager* psos, const std::string& name) {
+		LoadMesh(core, "", nullptr);
+
+		this->name = name;
 		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
