@@ -8,7 +8,7 @@ class Scene;
 
 class BaseObject {
 public:
-	Transform transform;
+	Transform transform; // cm for pos, rad for angle
 	Transform prevTransform; // previous transform state, used for interpolation
 	Window* window; // pointer to the window, used for input handling
 	bool isActive; // whether the object is active and should be updated and drawn

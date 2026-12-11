@@ -77,3 +77,29 @@ LRESULT Window::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 		return DefWindowProc(hwnd, msg, wParam, lParam);
 	}
 }
+
+void Window::GetMouseDelta(int& dx, int& dy) {
+	dx = 0;
+	dy = 0;
+	if (GetForegroundWindow() != hwnd) {
+		return;
+	}
+
+	POINT p;
+	GetCursorPos(&p);
+	ScreenToClient(hwnd, &p);
+
+	RECT rect;
+	GetClientRect(hwnd, &rect);
+	int centerX = (rect.right - rect.left) / 2;
+	int centerY = (rect.bottom - rect.top) / 2;
+
+	dx = p.x - centerX;
+	dy = p.y - centerY;
+
+	POINT center;
+	center.x = centerX;
+	center.y = centerY;
+	ClientToScreen(hwnd, &center);
+	SetCursorPos(center.x, center.y);
+}

@@ -23,7 +23,7 @@ public:
 		instances.push_back({ Matrix::GetIdentity()});
 		instances.push_back({ Matrix::GetTranslationMatrix(500,0,0) });
 		mesh.SetInstances(core, instances);
-		transform.scale = { 0.02f, 0.02f, 0.02f };
+		//transform.scale = { 0.02f, 0.02f, 0.02f };
 	}
 
 	~TestInstancingObject() {

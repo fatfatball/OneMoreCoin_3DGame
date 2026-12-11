@@ -21,4 +21,6 @@ public:
 		mouseX = x;
 		mouseY = y;
 	}
+
+	void GetMouseDelta(int& dx, int& dy);
 };

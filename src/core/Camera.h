@@ -12,13 +12,13 @@ public:
 	float farPlane;
 
 	Camera() {
-		globalPosition = Vector3(0, 5, -7);
+		globalPosition = Vector3(0, 165, 1);
 		target = Vector3(0, 0, 0);
 		up = Vector3(0, 1, 0);
 		fov = 104.5f * PI / 180.f;
 		aspectRatio = 16.f / 9.f;
-		nearPlane = 0.1f;
-		farPlane = 100.f;
+		nearPlane = 1.f;
+		farPlane = 10000.f; // 100m
 	}
 
 	Matrix GetViewMatrix() const {
