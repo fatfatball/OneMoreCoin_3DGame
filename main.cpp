@@ -7,7 +7,7 @@
 #include "ShaderManager.h"
 #include "Constants.h"
 #include "Scene.h"
-#include "TestObject.h"
+#include "TestAnimatedMesh.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -20,9 +20,9 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	ShaderManager shaderManager;
 	PSOManager psoManager;
 	TextureManager textureManager;
-	Scene scene(&c, &win, running);
+	Scene scene(&c, &win, running, &shaderManager, &psoManager, &textureManager);
 
-	auto testObject = std::make_unique<TestObject>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	auto testObject = std::make_unique<TestAnimatedMesh>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
 	scene.AddObject(std::move(testObject));
 
 	float frameTime;

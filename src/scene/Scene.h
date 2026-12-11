@@ -8,6 +8,7 @@
 #include "BasePhysicalObject.h"
 #include "PhysicsWorld.h"
 #include "Lighting.h"
+#include "Skybox.h"
 
 class Scene {
 public:
@@ -17,12 +18,20 @@ public:
 	Core* core; // pointer to the core, used for rendering
 	Camera camera; // used for rendering
 	Window* window;
+	ShaderManager* shaderManager;
+	PSOManager* psoManager;
+	TextureManager* textureManager;
 	bool& running;
 
 	Lighting light;
+	Skybox skybox;
 
-	Scene(Core* core, Window* window, bool& running) : core(core), window(window), running(running) {
+	Scene(Core* core, Window* window, bool& running, ShaderManager* shaderManager,
+	PSOManager* psoManager, TextureManager* textureManager) 
+		: core(core), window(window), running(running), shaderManager(shaderManager),
+		psoManager(psoManager), textureManager(textureManager) {
 		camera = Camera();
+		skybox.Create(core, "", shaderManager, psoManager, textureManager, "Skybox");
 	}
 
 	~Scene() {
@@ -84,6 +93,8 @@ public:
 				obj->Draw(core, &camera, renderMatrix);
 			}
 		}
+		// the renderMatrix here is useless
+		skybox.Draw(core, &camera, renderMatrix);
 
 		core->FinishFrame();
 	}

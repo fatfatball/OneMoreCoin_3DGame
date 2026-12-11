@@ -38,14 +38,14 @@ public:
 	}
 };
 
-class TestObject : public BaseObject {
+class TestAnimatedMesh : public BaseObject {
 public:
 	AnimatedMesh mesh;
 	Core* core;
 	MeshAttachment attachment;
 	AnimationController animController;
 
-	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
+	TestAnimatedMesh(Core* core, Window* windowPtr, Scene* scenePtr,
 		ShaderManager* shaderManager, PSOManager* psoManager,
 		TextureManager* textures)
 		: BaseObject(windowPtr, scenePtr) {
@@ -65,7 +65,7 @@ public:
 		transform.scale = { 0.01f, 0.01f, 0.01f };
 	}
 
-	~TestObject() {
+	~TestAnimatedMesh() {
 		mesh.CleanUp();
 	}
 

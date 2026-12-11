@@ -1,0 +1,16 @@
+Texture2D tex : register(t0);
+SamplerState samplerLinear : register(s0);
+
+struct PS_INPUT {
+	float4 Pos : SV_POSITION;
+	float3 Normal : NORMAL;
+	float4 Tangent : TANGENT;
+	float2 TexCoords : TEXCOORD;
+};
+
+float4 PS(PS_INPUT input) : SV_Target0 {
+	float2 inputuv = input.TexCoords;
+	inputuv.y = 1.0f - inputuv.y;
+	float4 albedo = tex.Sample(samplerLinear, inputuv);
+	return float4(albedo.rgb, 1.0);
+}

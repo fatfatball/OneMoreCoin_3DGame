@@ -49,17 +49,18 @@ public:
 					continue;
 				}
 
-				float wA = a->GetInverseMass();
-				float wB = b->GetInverseMass();
-				float wSum = wA + wB;
-				if (wSum < 1e-4f) {
-					continue;
+				// constraint projection
+				if (!a->isTrigger && !b->isTrigger) {
+					float wA = a->GetInverseMass();
+					float wB = b->GetInverseMass();
+					float wSum = wA + wB;
+					if (wSum > 1e-4f) {
+						//Vector3 correction = res.normal * (res.penetration * stiffness / wSum);
+						Vector3 correction = res.normal * (res.penetration / wSum);
+						a->transform.position -= correction * wA;
+						b->transform.position += correction * wB;
+					}
 				}
-
-				//Vector3 correction = res.normal * (res.penetration * stiffness / wSum);
-				Vector3 correction = res.normal * (res.penetration / wSum);
-				a->transform.position -= correction * wA;
-				b->transform.position += correction * wB;
 
 				a->OnCollision(b, res.normal, res.contactPoint);
 				b->OnCollision(a, res.normal * -1, res.contactPoint);

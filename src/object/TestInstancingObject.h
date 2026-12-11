@@ -7,12 +7,12 @@
 #include "StaticMesh.h"
 #include "InstancingStaticMesh.h"
 
-class TestObject : public BaseObject {
+class TestInstancingObject : public BaseObject {
 public:
 	InstancingStaticMesh mesh;
 	Core* core;
 
-	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
+	TestInstancingObject(Core* core, Window* windowPtr, Scene* scenePtr,
 		ShaderManager* shaderManager, PSOManager* psoManager,
 		TextureManager* textures)
 		: BaseObject(windowPtr, scenePtr) {
@@ -25,7 +25,7 @@ public:
 		transform.scale = { 0.01f, 0.01f, 0.01f };
 	}
 
-	~TestObject() {
+	~TestInstancingObject() {
 		mesh.CleanUp();
 	}
 

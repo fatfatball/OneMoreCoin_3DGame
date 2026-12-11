@@ -28,8 +28,8 @@ public:
 		sun.color = Vector3(1,1,1);
 		sun.intensity = 1;
 
-		sky.skyColor = Vector3(0.3,0.3,0.3);
-		sky.intensity = 0.7;
+		sky.skyColor = Vector3(1,1,1);
+		sky.intensity = 0.5;
 	}
 
 	void SetSunAngles(const float& yaw, const float& pitch) {

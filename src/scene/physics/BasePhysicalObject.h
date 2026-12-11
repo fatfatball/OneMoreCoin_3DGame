@@ -19,6 +19,7 @@ public:
 	float maxForce;
 	float velocityDamping; // damping factor for velocity, percent per second
 	bool isStatic; // if true, the object will not move, but can still collide with other objects
+	bool isTrigger; // if true, this object will not move any objects, but can still trigger OnCollision
 	
 	// it needs a collision shape
 	// the collision shape can detect collision with other objects, and can be used to resolve collision.
@@ -30,6 +31,7 @@ public:
 		maxForce = 1e10f;
 		velocityDamping = 1.f;
 		isStatic = false;
+		isTrigger = false;
 	}
 
 	//virtual void OnCollision(BasePhysicalObject* other) {} // this is only for test.

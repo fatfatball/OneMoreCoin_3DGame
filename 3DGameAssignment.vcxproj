@@ -169,6 +169,7 @@
     <ClInclude Include="src\geom\BaseMeshObj.h" />
     <ClInclude Include="src\geom\Cylinder.h" />
     <ClInclude Include="src\geom\InstancingStaticMesh.h" />
+    <ClInclude Include="src\geom\Skybox.h" />
     <ClInclude Include="src\math\BezierCurve.h" />
     <ClInclude Include="src\geom\Cube.h" />
     <ClInclude Include="src\geom\Mesh.h" />
