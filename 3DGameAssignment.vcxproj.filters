@@ -42,6 +42,12 @@
     <ClCompile Include="src\geom\AnimationController.h">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\scene\physics\ShapePlane.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\physics\ShapeSphere.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Window.h">
@@ -198,6 +204,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\object\Player.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scene\physics\ShapePlane.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\object\Ground.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

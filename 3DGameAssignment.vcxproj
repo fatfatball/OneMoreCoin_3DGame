@@ -152,6 +152,8 @@
     <ClCompile Include="src\geom\AnimationController.h" />
     <ClCompile Include="src\geom\AnimationSequence.h" />
     <ClCompile Include="src\geom\BaseAnimationState.h" />
+    <ClCompile Include="src\scene\physics\ShapePlane.cpp" />
+    <ClCompile Include="src\scene\physics\ShapeSphere.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Barrier.h" />
@@ -190,6 +192,7 @@
     <ClInclude Include="src\math\Vector3.h" />
     <ClInclude Include="src\math\Vector4.h" />
     <ClInclude Include="src\math\VectorSpherical.h" />
+    <ClInclude Include="src\object\Ground.h" />
     <ClInclude Include="src\object\Player.h" />
     <ClInclude Include="src\object\TestAnimatedMesh.h" />
     <ClInclude Include="src\object\TestObject.h" />
@@ -201,6 +204,7 @@
     <ClInclude Include="src\scene\physics\BaseCollisionShape.h" />
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h" />
     <ClInclude Include="src\scene\Constants.h" />
+    <ClInclude Include="src\scene\physics\ShapePlane.h" />
     <ClInclude Include="src\scene\physics\ShapeSphere.h" />
     <ClInclude Include="src\scene\physics\PhysicsWorld.h" />
     <ClInclude Include="src\scene\Scene.h" />

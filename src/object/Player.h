@@ -3,6 +3,7 @@
 #include "ShapeSphere.h"
 #include "Core.h"
 #include "Scene.h"
+#include "Ground.h"
 
 class Player : public BasePhysicalObject{
 public:
@@ -11,10 +12,14 @@ public:
 	float mouseSensitivity;
 	float walkSpeed;
 	float eyeOffset; // offset the camera pos from the center
+	float jumpVelocity; // cm/s
 
 	float yaw;
 	float pitch;
 	const float maxPitch = PI / 2.f - 0.01f;
+	Transform renderTransform;
+
+	bool isOnGround;
 
 	Player(Core* core, Window* windowPtr, Scene* scenePtr) : BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
@@ -25,6 +30,7 @@ public:
 		walkSpeed = 400; // 4m/s
 		collisionShape = std::make_unique<ShapeSphere>(this, 90); // 180cm high
 		eyeOffset = 75;
+		jumpVelocity = 2000.f;
 		transform.position = { 0,90,0 };
 		yaw = 0.f;
 		pitch = 0.f;
@@ -65,7 +71,15 @@ public:
 		if (desiredForce.Length() > inputForceMagnitude) {
 			desiredForce = desiredForce.Normalize() * inputForceMagnitude;
 		}
-		physicState.force = desiredForce;
+		physicState.force += desiredForce;
+
+		if (window->keys[VK_SPACE] == 1 && isOnGround) {
+			prevPhysicState.velocity = Vector3(prevPhysicState.velocity.x, jumpVelocity, prevPhysicState.velocity.z);
+		}
+
+		Vector3 gravity = { 0, -9800, 0 };
+		physicState.force += gravity * mass;
+		isOnGround = false;
 	}
 
 	void Update(const float& dt) override {
@@ -84,10 +98,20 @@ public:
 		
 		// update camera pos and look at
 		Vector3 look = cameraRotation.Rotate(Vector3(0, 0, 1));
-		Vector3 pos = transform.position;
+		Vector3 pos = renderTransform.position;
 		pos.y = pos.y + eyeOffset;
-		float t = 1.f - expf(-10.f * dt);
-		scene->camera.globalPosition = MyMath::Lerp(scene->camera.globalPosition, pos, t);
+		scene->camera.globalPosition = pos;
 		scene->camera.target = scene->camera.globalPosition + look;
+	}
+
+	Matrix GetRenderMatrix(const float& alpha) override {
+		renderTransform = Transform::Interpolate(prevTransform, transform, alpha);
+		return renderTransform.ToMatrix();
+	}
+
+	void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) override {
+		if (auto ground = dynamic_cast<Ground*>(other)) {
+			isOnGround = true;
+		}
 	}
 };

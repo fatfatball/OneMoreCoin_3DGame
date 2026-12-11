@@ -36,7 +36,7 @@ public:
 		prevTransform = transform;
 	}
 
-	Matrix GetRenderMatrix(const float& alpha) const {
+	virtual Matrix GetRenderMatrix(const float& alpha) {
 		return Transform::Interpolate(prevTransform, transform, alpha).ToMatrix();
 	}
 

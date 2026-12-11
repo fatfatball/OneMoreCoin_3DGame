@@ -33,17 +33,16 @@ public:
 		LoadMesh(core, "", nullptr);
 
 		this->name = name;
-		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
+		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/PixelShader.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, mesh.inputLayoutDesc);
 	}
 
 	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
-		Matrix projection = Matrix::GetProjectionMatrix(PI/2.f, 4.f/3.f, 0.1f, 100.f);
+		Matrix view = camera->GetViewMatrix();
+		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(camera->GetViewMatrix());
-
-		core->BeginRenderPass();
 
 		for (auto& cb : shader->vsConstantBuffers) {
 			// do something

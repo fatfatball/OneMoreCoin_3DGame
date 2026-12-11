@@ -7,10 +7,9 @@
 #include "ShaderManager.h"
 #include "Constants.h"
 #include "Scene.h"
-#include "TestAnimatedMesh.h"
-#include "TestObject.h"
 #include "TestInstancingObject.h"
 #include "Player.h"
+#include "Ground.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -29,6 +28,8 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	scene.AddObject(std::move(testObject));
 	auto player = std::make_unique<Player>(&c, &win, &scene);
 	scene.AddObject(std::move(player));
+	auto ground = std::make_unique<Ground>(&c, &win, &scene, &shaderManager, &psoManager);
+	scene.AddObject(std::move(ground));
 
 	float frameTime;
 	float frameTimeAccumulator = 0;
