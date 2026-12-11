@@ -17,12 +17,13 @@ public:
 		TextureManager* textures)
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "Test");
+		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "Test",
+			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt");
 		std::vector<INSTANCE> instances;
 		instances.push_back({ Matrix::GetIdentity()});
 		instances.push_back({ Matrix::GetTranslationMatrix(500,0,0) });
 		mesh.SetInstances(core, instances);
-		transform.scale = { 0.01f, 0.01f, 0.01f };
+		transform.scale = { 0.02f, 0.02f, 0.02f };
 	}
 
 	~TestInstancingObject() {

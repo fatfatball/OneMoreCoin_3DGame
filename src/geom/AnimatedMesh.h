@@ -22,6 +22,7 @@ public:
 	std::string name;
 	Shader* shader;
 	std::vector<std::string> textureFilenames;
+	std::vector<std::string> normalTextureFilenames;
 	std::unordered_map<std::string, int> boneNameIndex;
 
 	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
@@ -39,7 +40,9 @@ public:
 				vertices.push_back(v);
 			}
 			textureFilenames.push_back(gemmeshes[i].material.find("albedo").getValue());
+			normalTextureFilenames.push_back(gemmeshes[i].material.find("nh").getValue());
 			textures->Load(core, textureFilenames.back());
+			textures->Load(core, normalTextureFilenames.back());
 			mesh->Init(core, vertices, gemmeshes[i].indices);
 			meshes.push_back(mesh);
 		}
@@ -121,6 +124,10 @@ public:
 			int heapOffset = textures->Find(textureFilenames[i]);
 			if (heapOffset >= 0) {
 				shader->UpdateTexturePS(core, "tex", heapOffset);
+			}
+			heapOffset = textures->Find(normalTextureFilenames[i]);
+			if (heapOffset >= 0) {
+				shader->UpdateTexturePS(core, "normalTex", heapOffset);
 			}
 			meshes[i]->Draw(core);
 		}

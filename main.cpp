@@ -8,6 +8,8 @@
 #include "Constants.h"
 #include "Scene.h"
 #include "TestAnimatedMesh.h"
+#include "TestObject.h"
+#include "TestInstancingObject.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -22,7 +24,7 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running, &shaderManager, &psoManager, &textureManager);
 
-	auto testObject = std::make_unique<TestAnimatedMesh>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	auto testObject = std::make_unique<TestInstancingObject>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
 	scene.AddObject(std::move(testObject));
 
 	float frameTime;

@@ -26,13 +26,21 @@ public:
 
 	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
 		PSOManager* psos, TextureManager* textures, const std::string& name, const int& maxNum = 128){
+		std::string VSPath = "./shaders/InstancingStaticVs.txt";
+		std::string PSPath = "./shaders/MeshPixelShader.txt";
+		Create(core, filename, shaderManager, psos, textures, name, VSPath, PSPath, maxNum);
+	}
+
+	void Create(Core* core, const std::string& filename, ShaderManager* shaderManager,
+		PSOManager* psos, TextureManager* textures, const std::string& name, 
+		const std::string& VSPath, const std::string& PSPath, const int& maxNum = 128) {
 		LoadMesh(core, filename, textures);
-		
+
 		mesh->psos = psos;
 		mesh->name = name;
 		mesh->textures = textures;
-		mesh->shader = shaderManager->Load(core, "./shaders/InstancingStaticVs.txt", "./shaders/MeshPixelShader.txt");
-		psos->CreatePSO(core, name, mesh->shader->vertexShader, 
+		mesh->shader = shaderManager->Load(core, VSPath, PSPath);
+		psos->CreatePSO(core, name, mesh->shader->vertexShader,
 			mesh->shader->pixelShader, VertexLayoutCache::GetInstancingStaticLayout());
 
 		maxInstances = maxNum;
@@ -98,6 +106,10 @@ public:
 			int heapOffset = mesh->textures->Find(mesh->textureFilenames[i]);
 			if (heapOffset >= 0) {
 				mesh->shader->UpdateTexturePS(core, "tex", heapOffset);
+			}
+			heapOffset = mesh->textures->Find(mesh->normalTextureFilenames[i]);
+			if (heapOffset >= 0) {
+				mesh->shader->UpdateTexturePS(core, "normalTex", heapOffset);
 			}
 			bufferViews[0] = mesh->meshes[i]->vbView;
 			bufferViews[1] = instanceView;

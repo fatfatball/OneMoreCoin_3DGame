@@ -16,10 +16,7 @@ class Skybox : public BaseMeshObj {
 public:
 	Sphere mesh;
 
-	Shader* shader;
-	PSOManager* psos;
 	TextureManager* textures;
-	std::string name;
 	std::string textureFilename;
 
 	~Skybox() {
@@ -36,11 +33,11 @@ public:
 		PSOManager* psos, TextureManager* textures, const std::string& name) {
 		LoadMesh(core, filename, textures);
 		this->textures = textures;
-		this->name = name;
-		shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/SkyboxPS.txt");
-		this->psos = psos;
-		psos->CreatePSO(core, name, shader->vertexShader,
-			shader->pixelShader, mesh.mesh.inputLayoutDesc);
+		mesh.name = name;
+		mesh.shader = shaderManager->Load(core, "./shaders/MeshVertexShader.txt", "./shaders/SkyboxPS.txt");
+		mesh.psos = psos;
+		psos->CreatePSO(core, name, mesh.shader->vertexShader,
+			mesh.shader->pixelShader, mesh.mesh.inputLayoutDesc);
 	}
 
 	void Draw(Core* core, const Camera* camera, const Matrix& world) override {
@@ -51,20 +48,20 @@ public:
 		Matrix projection = Matrix::GetProjectionMatrix(camera->fov, camera->aspectRatio, camera->nearPlane, camera->farPlane);
 		Matrix VP = projection.Multiply(view);
 
-		for (auto& cb : shader->vsConstantBuffers) {
+		for (auto& cb : mesh.shader->vsConstantBuffers) {
 			// do something
 			cb.Update("W", &W);
 			cb.Update("VP", &VP);
 		}
-		for (auto& cb : shader->psConstantBuffers) {
+		for (auto& cb : mesh.shader->psConstantBuffers) {
 			// do something
 		}
 
-		shader->Apply(core);
-		psos->Bind(core, name);
+		mesh.shader->Apply(core);
+		mesh.psos->Bind(core, mesh.name);
 		int heapOffset = textures->Find(textureFilename);
 		if (heapOffset >= 0) {
-			shader->UpdateTexturePS(core, "tex", heapOffset);
+			mesh.shader->UpdateTexturePS(core, "tex", heapOffset);
 		}
 		mesh.mesh.Draw(core);
 	}
