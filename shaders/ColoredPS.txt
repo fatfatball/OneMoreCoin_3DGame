@@ -1,0 +1,24 @@
+cbuffer LightingBuffer : register(b1) {
+	float4 sunDirectionIntensity;
+	float4 sunColor;
+	float4 skyColorIntensity;
+};
+
+struct PS_INPUT {
+	float4 Pos : SV_POSITION;
+	float3 Normal : NORMAL;
+	float4 Color : COLOR;
+};
+
+float4 PS(PS_INPUT input) : SV_Target0 {
+	float4 albedo = input.Color;
+
+	float3 lightDir = normalize(sunDirectionIntensity.xyz);
+	float NdotL = saturate(dot(input.Normal, lightDir));
+	float3 sun = sunColor.rgb * (NdotL * sunDirectionIntensity.w);
+
+	float3 ambient = skyColorIntensity.rgb * skyColorIntensity.w;
+
+	float3 lit = albedo.rgb * (sun + ambient);
+	return float4(lit.rgb, 1.0);
+}

@@ -14,11 +14,13 @@ public:
 		ShaderManager* shaderManager, PSOManager* psoManager)
 		: BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, shaderManager, psoManager, "ground");
+		Vector4 c = { 82,115,73,255 };
+		c = c / 255.f;
+		mesh.Create(core, shaderManager, psoManager, "ground", c);
 		mass = 1.0f;
 		isStatic = true;
 		auto ptr = std::make_unique<ShapePlane>(this);
-		ptr->scale = { 2000,1,2000 };
+		//ptr->scale = { 2000,1,2000 };
 		collisionShape = std::move(ptr);
 		transform.scale = { 2000,1,2000 };
 		transform.position = { 0,0,0 };

@@ -14,10 +14,10 @@ bool ShapePlane::TestCollision(const BaseCollisionShape* other, CollisionResult&
 
 	Vector3 planeCenter = owner->transform.position;
 	Vector3 sphereCenter = sphere->owner->transform.position;
-	Vector3 localSphere = rotation.Conjugate().Rotate(sphereCenter - planeCenter);
+	Vector3 localSphere = owner->transform.rotation.Conjugate().Rotate(sphereCenter - planeCenter);
 
-	float halfX = scale.x;
-	float halfZ = scale.z;
+	float halfX = owner->transform.scale.x;
+	float halfZ = owner->transform.scale.z;
 	Vector3 closestLocal = {
 		std::clamp(localSphere.x, -halfX, halfX),
 		0,
@@ -33,8 +33,8 @@ bool ShapePlane::TestCollision(const BaseCollisionShape* other, CollisionResult&
 	if (dist > 1e-4f) {
 		normalLocal = delta / dist;
 	}
-	Vector3 normalWorld = rotation.Rotate(normalLocal).Normalize();
-	Vector3 contactWorld = planeCenter + rotation.Rotate(closestLocal);
+	Vector3 normalWorld = owner->transform.rotation.Rotate(normalLocal).Normalize();
+	Vector3 contactWorld = planeCenter + owner->transform.rotation.Rotate(closestLocal);
 
 	res.normal = normalWorld;
 	res.penetration = sphere->radius - dist;

@@ -192,6 +192,7 @@
     <ClInclude Include="src\math\Vector3.h" />
     <ClInclude Include="src\math\Vector4.h" />
     <ClInclude Include="src\math\VectorSpherical.h" />
+    <ClInclude Include="src\object\CollisionPlane.h" />
     <ClInclude Include="src\object\Ground.h" />
     <ClInclude Include="src\object\Player.h" />
     <ClInclude Include="src\object\TestAnimatedMesh.h" />

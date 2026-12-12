@@ -10,6 +10,7 @@
 #include "TestInstancingObject.h"
 #include "Player.h"
 #include "Ground.h"
+#include "CollisionPlane.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -24,8 +25,12 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running, &shaderManager, &psoManager, &textureManager);
 
-	auto testObject = std::make_unique<TestInstancingObject>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	auto testObject = std::make_unique<CollisionPlane>(&c, &win, &scene, &shaderManager, &psoManager, true);
+	testObject->TeleportTo({ 200,50,200 });
+	testObject->SetPlaneScale({ 100,1,100 });
+	testObject->SetPlaneRotation({Vector3(1,0,0), PI / 4.f});
 	scene.AddObject(std::move(testObject));
+
 	auto player = std::make_unique<Player>(&c, &win, &scene);
 	scene.AddObject(std::move(player));
 	auto ground = std::make_unique<Ground>(&c, &win, &scene, &shaderManager, &psoManager);

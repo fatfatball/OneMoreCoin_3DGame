@@ -20,8 +20,9 @@ public:
 	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) {
 		float halfHeight = 1.f;
 		float radius = 1.f;
-		std::vector<STATIC_VERTEX> vertices;
+		std::vector<COLORED_VERTEX> vertices;
 		std::vector<unsigned int> indices;
+		Vector4 color = { 0.7,0.7,0.7,1 };
 
 #pragma region MeshDefine
 		for (int i = 0; i <= segments; ++i) {
@@ -32,22 +33,18 @@ public:
 			Vector3 normal = { c, 0.f, s };
 			Vector3 tangent = { -s, 0.f, c };
 
-			STATIC_VERTEX bottom = Mesh::AddVertex(
+			COLORED_VERTEX bottom = {
 				Vector3(radius * c, -halfHeight, radius * s),
 				normal,
-				u,
-				0.0f);
-			bottom.tangent = Vector4(
-				tangent.x, tangent.y, tangent.z, 1.0f);
+				color
+			};
 			vertices.push_back(bottom);
 
-			STATIC_VERTEX top = Mesh::AddVertex(
+			COLORED_VERTEX top = {
 				Vector3(radius * c, halfHeight, radius * s),
 				normal,
-				u,
-				1.0f);
-			top.tangent = Vector4(
-				tangent.x, tangent.y, tangent.z, 1.0f);
+				color
+			};
 			vertices.push_back(top);
 		}
 
@@ -68,13 +65,11 @@ public:
 
 		unsigned int topCenter = (unsigned int)vertices.size();
 
-		STATIC_VERTEX topCenterVertex = Mesh::AddVertex(
+		COLORED_VERTEX topCenterVertex = {
 			Vector3(0.0f, halfHeight, 0.0f),
 			Vector3(0.0f, 1.0f, 0.0f),
-			0.5f,
-			0.5f);
-
-		topCenterVertex.tangent = Vector4(1, 0, 0, 1);
+			color
+		};
 		vertices.push_back(topCenterVertex);
 
 		for (int i = 0; i <= segments; ++i) {
@@ -82,13 +77,11 @@ public:
 			float c = cosf(theta);
 			float s = sinf(theta);
 
-			STATIC_VERTEX v = Mesh::AddVertex(
+			COLORED_VERTEX v = {
 				Vector3(radius * c, halfHeight, radius * s),
 				Vector3(0.0f, 1.0f, 0.0f),
-				0.5f + 0.5f * c,
-				0.5f + 0.5f * s);
-
-			v.tangent = Vector4(1, 0, 0, 1);
+				color
+			};
 			vertices.push_back(v);
 		}
 
@@ -103,13 +96,11 @@ public:
 
 		unsigned int bottomCenter = (unsigned int)vertices.size();
 
-		STATIC_VERTEX bottomCenterVertex = Mesh::AddVertex(
+		COLORED_VERTEX bottomCenterVertex = {
 			Vector3(0.0f, -halfHeight, 0.0f),
 			Vector3(0.0f, -1.0f, 0.0f),
-			0.5f,
-			0.5f);
-
-		bottomCenterVertex.tangent = Vector4(1, 0, 0, 1);
+			color
+		};
 		vertices.push_back(bottomCenterVertex);
 
 		for (int i = 0; i <= segments; ++i) {
@@ -117,13 +108,11 @@ public:
 			float c = cosf(theta);
 			float s = sinf(theta);
 
-			STATIC_VERTEX v = Mesh::AddVertex(
+			COLORED_VERTEX v = {
 				Vector3(radius * c, -halfHeight, radius * s),
 				Vector3(0.0f, -1.0f, 0.0f),
-				0.5f + 0.5f * c,
-				0.5f + 0.5f * s);
-
-			v.tangent = Vector4(1, 0, 0, 1);
+				color
+			};
 			vertices.push_back(v);
 		}
 
@@ -144,7 +133,7 @@ public:
 		this->segments = segments;
 		LoadMesh(core, "", nullptr);
 		this->name = name;
-		shader = shaderManager->Load(core, "./shaders/VertexShader.txt", "./shaders/PixelShader.txt");
+		shader = shaderManager->Load(core, "./shaders/ColoredVS.txt", "./shaders/ColoredPS.txt");
 		this->psos = psos;
 		psos->CreatePSO(core, name, shader->vertexShader,
 			shader->pixelShader, mesh.inputLayoutDesc);

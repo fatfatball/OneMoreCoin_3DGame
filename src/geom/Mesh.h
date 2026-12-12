@@ -61,9 +61,14 @@ public:
 		inputLayoutDesc = VertexLayoutCache::GetStaticLayout();
 	}
 
-	void Init(Core* core, std::vector <ANIMATED_VERTEX> vertices, std::vector <unsigned int> indices) {
+	void Init(Core* core, std::vector<ANIMATED_VERTEX> vertices, std::vector <unsigned int> indices) {
 		Init(core, &vertices[0], sizeof(ANIMATED_VERTEX), vertices.size(), &indices[0], indices.size());
 		inputLayoutDesc = VertexLayoutCache::GetAnimatedLayout();
+	}
+
+	void Init(Core* core, std::vector<COLORED_VERTEX> vertices, std::vector <unsigned int> indices) {
+		Init(core, &vertices[0], sizeof(COLORED_VERTEX), vertices.size(), &indices[0], indices.size());
+		inputLayoutDesc = VertexLayoutCache::GetColoredLayout();
 	}
 
 	void Draw(Core* core) const {

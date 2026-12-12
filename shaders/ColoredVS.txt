@@ -1,0 +1,35 @@
+cbuffer staticMeshBuffer {
+	float4x4 W;
+	float4x4 VP;
+};
+
+struct PS_INPUT {
+	float4 Pos : SV_POSITION;
+	float3 Normal : NORMAL;
+	float4 Color : COLOR;
+};
+
+struct VS_INPUT {
+	float4 Pos : POSITION;
+	float3 Normal : NORMAL;
+	float4 Color : COLOR;
+};
+
+float3x3 Invert(float3x3 m) {
+    return 1.0 / max(determinant(m), 1e-6f) *
+        float3x3(
+            m._22 * m._33 - m._23 * m._32, -(m._12 * m._33 - m._13 * m._32), m._12 * m._23 - m._13 * m._22,
+            -(m._21 * m._33 - m._23 * m._31), m._11 * m._33 - m._13 * m._31, -(m._11 * m._23 - m._13 * m._21),
+            m._21 * m._32 - m._22 * m._31, -(m._11 * m._32 - m._12 * m._31), m._11 * m._22 - m._12 * m._21
+        );
+}
+
+PS_INPUT VS(VS_INPUT input ) {
+	PS_INPUT output;
+	output.Pos = mul(input.Pos, W);
+	output.Pos = mul(output.Pos, VP);
+	float3x3 N = transpose(Invert((float3x3)W));
+	output.Normal = normalize(mul(input.Normal, N));
+	output.Color = input.Color;
+	return output;
+}

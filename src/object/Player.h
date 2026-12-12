@@ -34,6 +34,8 @@ public:
 		transform.position = { 0,90,0 };
 		yaw = 0.f;
 		pitch = 0.f;
+		int a, b;
+		window->GetMouseDelta(a, b);
 	}
 
 	void FixedUpdate(const float& dt) override {

@@ -26,6 +26,12 @@ struct ANIMATED_VERTEX {
 	float boneWeights[4];
 };
 
+struct COLORED_VERTEX {
+	Vector3 pos;
+	Vector3 normal;
+	Vector4 color;
+};
+
 class VertexLayoutCache {
 public:
 	static const D3D12_INPUT_LAYOUT_DESC& GetStaticLayout() {
@@ -39,7 +45,7 @@ public:
 		{ "TEXCOORD" , 0, DXGI_FORMAT_R32G32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
 		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
 		};
-		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStatic , 4 };
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStatic, 4 };
 		return desc;
 	}
 
@@ -59,7 +65,7 @@ public:
 		{ "BONEWEIGHTS" , 0, DXGI_FORMAT_R32G32B32A32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
 		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
 		};
-		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutAnimated , 6 };
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutAnimated, 6 };
 		return desc;
 	}
 
@@ -78,7 +84,24 @@ public:
 		{ "WORLD" , 2, DXGI_FORMAT_R32G32B32A32_FLOAT , 1, 32, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA , 1 },
 		{ "WORLD" , 3, DXGI_FORMAT_R32G32B32A32_FLOAT , 1, 48, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA , 1 },
 		};
-		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStaticInstanced , 8 };
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutStaticInstanced, 8 };
+		return desc;
+	}
+
+	/// <summary>
+	/// layout which gives the object a simple color
+	/// </summary>
+	/// <returns>layout</returns>
+	static const D3D12_INPUT_LAYOUT_DESC& GetColoredLayout() {
+		static const D3D12_INPUT_ELEMENT_DESC inputLayoutColored[] = {
+		{ "POSITION" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "NORMAL" , 0, DXGI_FORMAT_R32G32B32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		{ "COLOR" , 0, DXGI_FORMAT_R32G32B32A32_FLOAT , 0, D3D12_APPEND_ALIGNED_ELEMENT ,
+		D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA , 0 },
+		};
+		static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutColored, 3 };
 		return desc;
 	}
 };

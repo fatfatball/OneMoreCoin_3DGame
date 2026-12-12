@@ -62,7 +62,6 @@ public:
 		attachment.attachmentOffset.scale = { 0.5f, 0.5f, 0.5f };
 		attachment.attachmentOffset.position = { 0,2,0 };
 		attachment.Create(std::move(cylinder));
-		transform.scale = { 0.01f, 0.01f, 0.01f };
 	}
 
 	~TestAnimatedMesh() {
@@ -72,19 +71,15 @@ public:
 	void FixedUpdate(const float& dt) override {
 		bool isMoving = false;
 		if (window->keys['W'] == 1) {
-			transform.position.z += dt;
 			isMoving = true;
 		}
 		if (window->keys['S'] == 1) {
-			transform.position.z -= dt;
 			isMoving = true;
 		}
 		if (window->keys['A'] == 1) {
-			transform.position.x -= dt;
 			isMoving = true;
 		}
 		if (window->keys['D'] == 1) {
-			transform.position.x += dt;
 			isMoving = true;
 		}
 		if (window->keys['Q'] == 1) {
