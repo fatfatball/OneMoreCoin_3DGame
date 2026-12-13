@@ -15,7 +15,7 @@ There is a barely playable level.
 - Jump: `SPACE`.
 - Move sight: mouse movement.
 - Quit: `ESC`.
-- Interact with pinball machine: every time you move close to the dinosour biting a roll paper, one pinball will be launched. 
+- Interact with pinball machine: when you see the dinosour biting a roll paper is walking, press `F` to launch a pinball. 
 - Nothing else.
 
 # Old ideas, too complicated to finish
