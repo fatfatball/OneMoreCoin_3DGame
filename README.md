@@ -1,4 +1,24 @@
-# Overall ideas
+# How to build & run
+1. Download the source code.
+3. Delete all the files under `./shaders/compiled`.
+2. Open `./3DGameAssignment.slnx` with Visual Studio.
+4. Build and run.
+
+# Overview
+This is the assignment of the module Computer Grapics, built with C++20.  
+It used DX12 and several external libraries to build a 3D engine and game. Although the code is messy because the time is short.  
+It implemented some 3D rendering features, such as texture mapping, normal mapping, shading, skybox, instancing, animating, and physics simulating.  
+There is a barely playable level.  
+
+# How to play
+- Move: `W`/`A`/`S`/`D`.
+- Jump: `SPACE`.
+- Move sight: mouse movement.
+- Quit: `ESC`.
+- Interact with pinball machine: every time you move close to the dinosour biting a roll paper, one pinball will be launched. 
+- Nothing else.
+
+# Old ideas, too complicated to finish
 This should be a gambling-quiting game.  
 The main scene is a dark room with a coin pusher.  
 The player should earn 100 coins to get out of the room. (-100 start)
@@ -8,14 +28,3 @@ When a button is pressed, remove 1 coin from the player and release 1 coin. Ever
 As this is a gambing-quiting game, the total coins that the player can get should be calculated so that 100 coins are hard to earn.  
 The only method to win is just to open the locked door which is not locked from the beginning, and then quit the game.  
 If the player earned 100 coins for some reasons, it would still fail.  
-
-# Current things to do
-1. add the prev stats and cur stats to the BaseObject, so that the Draw function can use the interpolated stats between 2 fixed updates using t.  
-2. figure out a method to interpolate between stats. maybe storing the pos, scale, and rotation, then calculate transform matrix is ok. or maybe storing the tranform matrix and then calculate rotation is better.  
-
-# Future works
-1. implement the object-scene system from the previous objects.
-2. implement the PBD phisical simulation in 3d.
-3. implement the collision-caused rotation in PBD, which should be mostly about solving the collision constraint. https://doi.org/10.1111/cgf.14105  
-note that there's a substep method need to implement. the paper said a coin should have 20 substeps.  
-4. implement the friction using the similar method.  

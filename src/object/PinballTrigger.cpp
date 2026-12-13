@@ -1,11 +1,13 @@
 #include "PinballTrigger.h"
+#include "Player.h"
+#include "ShapeSphere.h"
 
 PinballTrigger::PinballTrigger(Core* core, Window* windowPtr, Scene* scenePtr, ShaderManager* shaderManager, PSOManager* psoManager, TextureManager* textures)
 	: BasePhysicalObject(windowPtr, scenePtr) {
 	this->core = core;
 	mesh.Create(core, "./Models/TRex.gem", shaderManager, psoManager, textures, "pinballTrigger");
 	animController.Create(&mesh);
-	animController.AddState(std::make_unique<RunState>(&animController, this));
+	animController.AddState(std::make_unique<RunState>(&animController));
 	animController.AddState(std::make_unique<IdleState>(&animController));
 	animController.SetInitialState("Idle");
 	animController.SetBool("isMoving", false);
@@ -23,4 +25,10 @@ PinballTrigger::PinballTrigger(Core* core, Window* windowPtr, Scene* scenePtr, S
 	isEntered = false;
 	isStatic = true;
 	isTrigger = true;
+}
+
+void PinballTrigger::OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position, const float& penetration) {
+	if (auto player = dynamic_cast<Player*>(other)) {
+		isEntered = true;
+	}
 }

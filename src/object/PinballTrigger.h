@@ -10,8 +10,6 @@
 #include "MeshAttachment.h"
 #include "AnimationController.h"
 #include "BaseAnimationState.h"
-#include "Player.h"
-#include "ShapeSphere.h"
 
 class PinballTrigger : public BasePhysicalObject {
 public:
@@ -46,11 +44,7 @@ public:
 	}
 
 	void OnCollision(BasePhysicalObject* other, const Vector3& normal,
-		const Vector3& position, const float& penetration) override {
-		if (auto player = dynamic_cast<Player*>(other)) {
-			isEntered = true;
-		}
-	}
+		const Vector3& position, const float& penetration) override;
 
 	void TriggerLaunch() {
 		launcher->TriggerLaunch();
@@ -59,9 +53,7 @@ public:
 
 class RunState : public BaseAnimationState {
 public:
-	PinballTrigger* trigger;
-	RunState(AnimationController* c, PinballTrigger* trigger) : BaseAnimationState(c) {
-		this->trigger = trigger;
+	RunState(AnimationController* c) : BaseAnimationState(c) {
 		stateName = "Run";
 		animationName = "Run";
 		isLoop = true;
@@ -70,10 +62,6 @@ public:
 		AddTransition("Idle", [](const AnimationController* c) {
 			return !c->GetBool("isMoving");
 			}, 0);
-	}
-
-	void OnEnter() override {
-		trigger->TriggerLaunch();
 	}
 };
 

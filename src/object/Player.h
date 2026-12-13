@@ -4,6 +4,7 @@
 #include "Core.h"
 #include "Scene.h"
 #include "Ground.h"
+#include "PinballTrigger.h"
 
 class Player : public BasePhysicalObject{
 public:
@@ -20,6 +21,8 @@ public:
 	Transform renderTransform;
 
 	bool isOnGround;
+	bool isFJustPressed;
+	bool isFPrevPressed;
 
 	Player(Core* core, Window* windowPtr, Scene* scenePtr) : BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
@@ -52,6 +55,19 @@ public:
 		}
 		if (window->keys['D'] == 1) {
 			rightInput += 1;
+		}
+
+		if (window->keys['F'] == 1) {
+			if (!isFPrevPressed) {
+				isFJustPressed = true;
+			}
+			else {
+				isFJustPressed = false;
+			}
+			isFPrevPressed = true;
+		}
+		else {
+			isFPrevPressed = false;
 		}
 
 		Vector3 forward = transform.rotation.Rotate(Vector3(0, 0, 1));
@@ -115,6 +131,12 @@ public:
 		const Vector3& position, const float& penetration) override {
 		if (!other->isTrigger && normal.y < 0) {
 			isOnGround = true;
+		}
+
+		if (auto trigger = dynamic_cast<PinballTrigger*>(other)) {
+			if (isFJustPressed) {
+				trigger->TriggerLaunch();
+			}
 		}
 	}
 };

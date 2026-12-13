@@ -95,9 +95,9 @@ public:
 		scene->AddObject(std::move(trigger));
 
 		int rows = 6;
-		float spacingX = 60;
+		float spacingX = 60.25;
 		float spacingY = 50;
-		float topY = 120;
+		float topY = 135;
 		int obstacleInd = 0;
 
 		for (int row = 0; row < rows; ++row) {
