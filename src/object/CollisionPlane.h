@@ -5,6 +5,7 @@
 #include "Core.h"
 #include "Scene.h"
 #include <memory>
+#include <string>
 
 class CollisionPlane : public BasePhysicalObject {
 public:
@@ -14,13 +15,13 @@ public:
 	bool isVisible;
 
 	CollisionPlane(Core* core, Window* windowPtr, Scene* scenePtr,
-		ShaderManager* shaderManager, PSOManager* psoManager, bool visible = false)
+		ShaderManager* shaderManager, PSOManager* psoManager, const std::string& name, bool visible = false)
 		: BasePhysicalObject(windowPtr, scenePtr) {
 		this->core = core;
 		isVisible = visible;
 		if (visible) {
 			mesh = std::make_unique<Plane>();
-			mesh->Create(core, shaderManager, psoManager, "ground", Vector4(0.7, 0.7, 0.7, 1));
+			mesh->Create(core, shaderManager, psoManager, name, Vector4(0.7, 0.7, 0.7, 1));
 		}
 		
 		mass = 1.0f;

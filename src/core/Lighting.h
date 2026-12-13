@@ -26,10 +26,10 @@ public:
 	Lighting() {
 		sun.direction = Vector3(0.4, 1, 0.4).Normalize();
 		sun.color = Vector3(1,1,1);
-		sun.intensity = 1;
+		sun.intensity = 1.5;
 
 		sky.skyColor = Vector3(1,1,1);
-		sky.intensity = 0.5;
+		sky.intensity = 0.2;
 	}
 
 	void SetSunAngles(const float& yaw, const float& pitch) {

@@ -6,6 +6,7 @@
 #include "MyMath.h"
 #include "StaticMesh.h"
 #include "InstancingStaticMesh.h"
+#include <random>
 
 class TestInstancingObject : public BaseObject {
 public:
@@ -17,38 +18,22 @@ public:
 		TextureManager* textures)
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "Test",
+		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "testInstancing",
 			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt");
 		std::vector<INSTANCE> instances;
-		instances.push_back({ Matrix::GetIdentity()});
-		instances.push_back({ Matrix::GetTranslationMatrix(500,0,0) });
+		std::mt19937 engine(std::random_device{}());
+		std::uniform_real_distribution<float> dist(0, 2*PI);
+
+		for (int i = 500; i < 2000; i += 200) {
+			for (int j = -1800; j < 2000; j += 200) {
+				instances.push_back({ Matrix::GetTranslationMatrix(i,0,j) * Matrix::GetRotationY(dist(engine))});
+			}
+		}
 		mesh.SetInstances(core, instances);
-		//transform.scale = { 0.02f, 0.02f, 0.02f };
 	}
 
 	~TestInstancingObject() {
 		mesh.CleanUp();
-	}
-
-	void FixedUpdate(const float& dt) override {
-		if (window->keys['W'] == 1) {
-			transform.position.z += dt;
-		}
-		if (window->keys['S'] == 1) {
-			transform.position.z -= dt;
-		}
-		if (window->keys['A'] == 1) {
-			transform.position.x -= dt;
-		}
-		if (window->keys['D'] == 1) {
-			transform.position.x += dt;
-		}
-		if (window->keys['Q'] == 1) {
-			transform.rotation = Quaternion(Vector3(0, 1, 0), dt) * transform.rotation;
-		}
-		if (window->keys['E'] == 1) {
-			transform.rotation = Quaternion(Vector3(0, 1, 0), -dt) * transform.rotation;
-		}
 	}
 
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {

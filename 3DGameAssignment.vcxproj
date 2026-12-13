@@ -152,6 +152,7 @@
     <ClCompile Include="src\geom\AnimationController.h" />
     <ClCompile Include="src\geom\AnimationSequence.h" />
     <ClCompile Include="src\geom\BaseAnimationState.h" />
+    <ClCompile Include="src\object\PinballTrigger.cpp" />
     <ClCompile Include="src\scene\physics\ShapePlane.cpp" />
     <ClCompile Include="src\scene\physics\ShapeSphere.cpp" />
   </ItemGroup>
@@ -194,7 +195,13 @@
     <ClInclude Include="src\math\VectorSpherical.h" />
     <ClInclude Include="src\object\CollisionPlane.h" />
     <ClInclude Include="src\object\Ground.h" />
+    <ClInclude Include="src\object\Pinball.h" />
+    <ClInclude Include="src\object\PinballLauncher.h" />
+    <ClInclude Include="src\object\PinballMachine.h" />
+    <ClInclude Include="src\object\PinballObstacle.h" />
+    <ClInclude Include="src\object\PinballTrigger.h" />
     <ClInclude Include="src\object\Player.h" />
+    <ClInclude Include="src\object\RecyclePlane.h" />
     <ClInclude Include="src\object\TestAnimatedMesh.h" />
     <ClInclude Include="src\object\TestObject.h" />
     <ClInclude Include="src\object\TestPhysicalObject.h" />

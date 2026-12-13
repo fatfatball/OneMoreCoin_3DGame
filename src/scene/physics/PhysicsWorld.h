@@ -19,16 +19,16 @@ public:
 	}
 
 	void FixedUpdate(const float& dt) {
-		for (auto& obj : physicalObjects) {
-			if (!obj->isActive || obj->isPendingDestroy) {
+		int size = physicalObjects.size();
+		for (int i = 0; i < size; ++i) {
+			if (!physicalObjects[i]->isActive || physicalObjects[i]->isPendingDestroy) {
 				continue;
 			}
-			obj->UpdatePhysicalPosition(dt);
+			physicalObjects[i]->UpdatePhysicalPosition(dt);
 		}
 
 		// solve constraints
 		// collision
-		int size = physicalObjects.size();
 		BasePhysicalObject* a, * b;
 		for (int i = 0; i < size; ++i) {
 			a = physicalObjects[i];
@@ -62,8 +62,8 @@ public:
 					}
 				}
 
-				a->OnCollision(b, res.normal, res.contactPoint);
-				b->OnCollision(a, res.normal * -1, res.contactPoint);
+				a->OnCollision(b, res.normal, res.contactPoint, res.penetration);
+				b->OnCollision(a, res.normal * -1, res.contactPoint, res.penetration);
 			}
 		}
 		

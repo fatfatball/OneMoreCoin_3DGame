@@ -11,6 +11,10 @@
 #include "Player.h"
 #include "Ground.h"
 #include "CollisionPlane.h"
+#include "PinballLauncher.h"
+#include "RecyclePlane.h"
+#include "PinballObstacle.h"
+#include "PinballMachine.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -25,16 +29,64 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running, &shaderManager, &psoManager, &textureManager);
 
-	auto testObject = std::make_unique<CollisionPlane>(&c, &win, &scene, &shaderManager, &psoManager, true);
-	testObject->TeleportTo({ 200,50,200 });
-	testObject->SetPlaneScale({ 100,1,100 });
-	testObject->SetPlaneRotation({Vector3(1,0,0), PI / 4.f});
-	scene.AddObject(std::move(testObject));
+	auto pinballMachine = std::make_unique<PinballMachine>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	pinballMachine->TeleportTo({ 0,201,-300 });
+	scene.AddObject(std::move(pinballMachine));
 
 	auto player = std::make_unique<Player>(&c, &win, &scene);
 	scene.AddObject(std::move(player));
 	auto ground = std::make_unique<Ground>(&c, &win, &scene, &shaderManager, &psoManager);
 	scene.AddObject(std::move(ground));
+
+	auto instancingTest = std::make_unique<TestInstancingObject>(
+		&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
+	scene.AddObject(std::move(instancingTest));
+
+#pragma region AddingWalls
+	float wallHeight = 500;
+	auto top = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "mainTop", false);
+	top->TeleportTo({ 0,wallHeight,0 });
+	top->SetPlaneRotation({ Vector3(1,0,0), PI });
+	top->SetPlaneScale({ LEVEL_HALF_LENGTH, 1, LEVEL_HALF_LENGTH });
+	scene.AddObject(std::move(top));
+
+	auto left = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "mainLeft", false);
+	left->TeleportTo({ -LEVEL_HALF_LENGTH,wallHeight / 2.f,0 });
+	left->SetPlaneRotation({ Vector3(0,0,1), PI * 0.5f});
+	left->SetPlaneScale({ LEVEL_HALF_LENGTH, 1, LEVEL_HALF_LENGTH });
+	scene.AddObject(std::move(left));
+
+	auto right = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "mainRight", false);
+	right->TeleportTo({ LEVEL_HALF_LENGTH,wallHeight / 2.f,0 });
+	right->SetPlaneRotation({ Vector3(0,0,1), -PI * 0.5f });
+	right->SetPlaneScale({ LEVEL_HALF_LENGTH, 1, LEVEL_HALF_LENGTH });
+	scene.AddObject(std::move(right));
+
+	auto front = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "mainFront", false);
+	front->TeleportTo({ 0,wallHeight / 2.f,-LEVEL_HALF_LENGTH });
+	front->SetPlaneRotation({ Vector3(1,0,0), PI * 0.5f });
+	front->SetPlaneScale({ LEVEL_HALF_LENGTH, 1, LEVEL_HALF_LENGTH });
+	scene.AddObject(std::move(front));
+
+	auto back = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "mainBack", false);
+	back->TeleportTo({ 0,wallHeight / 2.f,LEVEL_HALF_LENGTH });
+	back->SetPlaneRotation({ Vector3(1,0,0), -PI * 0.5f });
+	back->SetPlaneScale({ LEVEL_HALF_LENGTH, 1, LEVEL_HALF_LENGTH });
+	scene.AddObject(std::move(back));
+#pragma endregion
+
+	// add a slope here
+	auto slope = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "slope", true);
+	slope->TeleportTo({ -1000,100,0 });
+	slope->SetPlaneRotation({ Vector3(0,0,1), -PI / 12.f });
+	slope->SetPlaneScale({ 400, 1, 100 });
+	scene.AddObject(std::move(slope));
 
 	float frameTime;
 	float frameTimeAccumulator = 0;

@@ -4,6 +4,7 @@
 #include "Plane.h"
 #include "Core.h"
 #include "Scene.h"
+#include "Constants.h"
 
 class Ground : public BasePhysicalObject {
 public:
@@ -22,7 +23,7 @@ public:
 		auto ptr = std::make_unique<ShapePlane>(this);
 		//ptr->scale = { 2000,1,2000 };
 		collisionShape = std::move(ptr);
-		transform.scale = { 2000,1,2000 };
+		transform.scale = { LEVEL_HALF_LENGTH,1,LEVEL_HALF_LENGTH };
 		transform.position = { 0,0,0 };
 	}
 

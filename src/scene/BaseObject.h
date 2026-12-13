@@ -40,7 +40,7 @@ public:
 		return Transform::Interpolate(prevTransform, transform, alpha).ToMatrix();
 	}
 
-	void TeleportTo(const Vector3& pos) {
+	virtual void TeleportTo(const Vector3& pos) {
 		transform.position = pos;
 		prevTransform.position = pos;
 	}

@@ -22,7 +22,7 @@ public:
 		float radius = 1.f;
 		std::vector<COLORED_VERTEX> vertices;
 		std::vector<unsigned int> indices;
-		Vector4 color = { 0.7,0.7,0.7,1 };
+		Vector4 color = { 0.7,0.2,0.2,1 };
 
 #pragma region MeshDefine
 		for (int i = 0; i <= segments; ++i) {

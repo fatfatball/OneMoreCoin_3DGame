@@ -34,8 +34,8 @@ public:
 		isTrigger = false;
 	}
 
-	//virtual void OnCollision(BasePhysicalObject* other) {} // this is only for test.
-	virtual void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) {}
+	virtual void OnCollision(BasePhysicalObject* other, const Vector3& normal,
+		const Vector3& position, const float& penetration) {}
 
 	void UpdatePrevStates() override {
 		BaseObject::UpdatePrevStates();

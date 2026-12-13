@@ -47,8 +47,4 @@ public:
 	void Draw(Core* core, const Camera* camera, const Matrix& renderMatrix) override {
 		mesh.Draw(core, camera, renderMatrix);
 	}
-
-	void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) override {
-
-	}
 };

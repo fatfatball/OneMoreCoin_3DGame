@@ -30,9 +30,9 @@ public:
 		walkSpeed = 400; // 4m/s
 		collisionShape = std::make_unique<ShapeSphere>(this, 90); // 180cm high
 		eyeOffset = 75;
-		jumpVelocity = 2000.f;
+		jumpVelocity = 400.f;
 		transform.position = { 0,90,0 };
-		yaw = 0.f;
+		yaw = PI;
 		pitch = 0.f;
 		int a, b;
 		window->GetMouseDelta(a, b);
@@ -79,7 +79,7 @@ public:
 			prevPhysicState.velocity = Vector3(prevPhysicState.velocity.x, jumpVelocity, prevPhysicState.velocity.z);
 		}
 
-		Vector3 gravity = { 0, -9800, 0 };
+		Vector3 gravity = { 0, -GRAVITY_ACCELERATION, 0 };
 		physicState.force += gravity * mass;
 		isOnGround = false;
 	}
@@ -111,8 +111,9 @@ public:
 		return renderTransform.ToMatrix();
 	}
 
-	void OnCollision(BasePhysicalObject* other, const Vector3& normal, const Vector3& position) override {
-		if (auto ground = dynamic_cast<Ground*>(other)) {
+	void OnCollision(BasePhysicalObject* other, const Vector3& normal,
+		const Vector3& position, const float& penetration) override {
+		if (!other->isTrigger && normal.y < 0) {
 			isOnGround = true;
 		}
 	}

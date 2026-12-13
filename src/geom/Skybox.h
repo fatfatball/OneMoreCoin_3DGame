@@ -24,7 +24,7 @@ public:
 	}
 
 	void LoadMesh(Core* core, const std::string& filename, TextureManager* textures) override {
-		mesh.LoadMesh(core, filename, textures);
+		mesh.LoadMeshOld(core);
 		textureFilename = "./assets/skybox.png";
 		textures->Load(core, textureFilename);
 	}

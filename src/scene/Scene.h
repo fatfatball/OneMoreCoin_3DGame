@@ -41,12 +41,13 @@ public:
 	}
 
 	void FixedUpdate(const float& dt) {
-		for (auto& obj : objects) {
-			if (!obj->isActive || obj->isPendingDestroy) {
+		int size = objects.size();
+		for (int i = 0; i < size; ++i) {
+			if (!objects[i]->isActive || objects[i]->isPendingDestroy) {
 				continue;
 			}
-			obj->UpdatePrevStates();
-			obj->FixedUpdate(dt);
+			objects[i]->UpdatePrevStates();
+			objects[i]->FixedUpdate(dt);
 		}
 
 		// update physics world here.
@@ -54,9 +55,10 @@ public:
 	}
 
 	void Update(const float& dt) {
-		for (auto& obj : objects) {
-			if (obj->isActive && !obj->isPendingDestroy) {
-				obj->Update(dt);
+		int size = objects.size();
+		for (int i = 0; i < size; ++i) {
+			if (objects[i]->isActive && !objects[i]->isPendingDestroy) {
+				objects[i]->Update(dt);
 			}
 		}
 
