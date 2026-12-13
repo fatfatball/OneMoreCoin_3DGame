@@ -225,7 +225,7 @@ void Core::FinishFrame() {
 		D3D12_RESOURCE_STATE_PRESENT, GetCommandList());
 	RunCommandList();
 	graphicsQueueFence[frameIndex].Signal(graphicsQueue);
-	swapchain->Present(1, 0);
+	swapchain->Present(0, 0);
 }
 
 void Core::UploadResource(ID3D12Resource* dstResource, const void* data, unsigned int size,

@@ -15,6 +15,9 @@
 #include "RecyclePlane.h"
 #include "PinballObstacle.h"
 #include "PinballMachine.h"
+#include <fstream>
+#include <random>
+#include "TestObject.h"
 
 int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	_In_ PSTR lpCmdLine, _In_ int nCmdShow) {
@@ -30,6 +33,7 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	TextureManager textureManager;
 	Scene scene(&c, &win, running, &shaderManager, &psoManager, &textureManager);
 
+#pragma region BuildLevel
 	auto pinballMachine = std::make_unique<PinballMachine>(&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
 	pinballMachine->TeleportTo({ 0,201,-300 });
 	scene.AddObject(std::move(pinballMachine));
@@ -42,6 +46,33 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	auto instancingTest = std::make_unique<TestInstancingObject>(
 		&c, &win, &scene, &shaderManager, &psoManager, &textureManager);
 	scene.AddObject(std::move(instancingTest));
+
+	// no instancing test
+	//std::mt19937 engine(std::random_device{}());
+	//std::uniform_real_distribution<float> dist(0, 2 * PI);
+
+	//int interval = 25;
+	//for (int i = 500; i < 2000; i += interval) {
+	//	for (int j = -2000 + interval; j < 2000; j += interval) {
+	//		auto testObj = std::make_unique<TestObject>(
+	//			&c, &win, &scene, &shaderManager, &psoManager, &textureManager,
+	//			std::to_string(i) + std::to_string(j));
+	//		testObj->transform.rotation = { Vector3(0,1,0), dist(engine) };
+	//		testObj->prevTransform.rotation = testObj->transform.rotation;
+	//		testObj->TeleportTo({ (float)j,0,(float) - i});
+	//		scene.AddObject(std::move(testObj));
+	//		//instances.push_back({ Matrix::GetTranslationMatrix(j,0,-i) * Matrix::GetRotationY(dist(engine)) });
+	//	}
+	//}
+
+	// add a slope here
+	auto slope = std::make_unique<CollisionPlane>(
+		&c, &win, &scene, &shaderManager, &psoManager, "slope", true);
+	slope->TeleportTo({ -1000,100,0 });
+	slope->SetPlaneRotation({ Vector3(0,0,1), -PI / 12.f });
+	slope->SetPlaneScale({ 400, 1, 100 });
+	scene.AddObject(std::move(slope));
+#pragma endregion
 
 #pragma region AddingWalls
 	float wallHeight = 500;
@@ -81,13 +112,10 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	scene.AddObject(std::move(back));
 #pragma endregion
 
-	// add a slope here
-	auto slope = std::make_unique<CollisionPlane>(
-		&c, &win, &scene, &shaderManager, &psoManager, "slope", true);
-	slope->TeleportTo({ -1000,100,0 });
-	slope->SetPlaneRotation({ Vector3(0,0,1), -PI / 12.f });
-	slope->SetPlaneScale({ 400, 1, 100 });
-	scene.AddObject(std::move(slope));
+	float frameTimeSave[256];
+	int saveInd = 0;
+	int maxSaveFrameCount = 256;
+	bool stopSaving = false;
 
 	float frameTime;
 	float frameTimeAccumulator = 0;
@@ -100,14 +128,28 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 		frameTime = loopTimer.dt();
 
 #pragma region PerformanceDetect
-		frameTimeCounter += frameTime;
-		if (frameTimeCounter > 1.0f) {
-			fpsCount = frameCounter / frameTimeCounter;
-			frameTimeCounter = 0;
-			frameCounter = 0;
-		}
-		frameCounter += 1;
+		//frameTimeCounter += frameTime;
+		//if (frameTimeCounter > 1.0f) {
+		//	fpsCount = frameCounter / frameTimeCounter;
+		//	frameTimeCounter = 0;
+		//	frameCounter = 0;
+		//}
+		//frameCounter += 1;
+
+		//if (!stopSaving) {
+		//	frameTimeSave[saveInd] = frameTime;
+		//	++saveInd;
+		//	if (saveInd >= maxSaveFrameCount) {
+		//		stopSaving = true;
+		//		std::ofstream file;
+		//		file.open("framefile.txt", std::ios::out);
+		//		for (int i = 0; i < 256; ++i) {
+		//			file << frameTimeSave[i] << std::endl;
+		//		}
+		//	}
+		//}
 #pragma endregion
+
 		if (frameTime > 0.1f) { // to avoid enormous dt
 			frameTime = 0.1f;
 		}

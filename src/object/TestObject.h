@@ -13,12 +13,11 @@ public:
 
 	TestObject(Core* core, Window* windowPtr, Scene* scenePtr,
 		ShaderManager* shaderManager, PSOManager* psoManager,
-		TextureManager* textures)
+		TextureManager* textures, const std::string& name)
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
-		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "TestStaticMesh",
+		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, name,
 			"./shaders/MeshVertexShader.txt", "./shaders/AlphaTestPS.txt");
-		transform.scale = { 0.03f, 0.03f, 0.03f };
 	}
 
 	~TestObject() {

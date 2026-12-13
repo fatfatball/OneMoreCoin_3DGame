@@ -19,14 +19,15 @@ public:
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
 		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "testInstancing",
-			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt", 256);
+			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt", 10086);
 		std::vector<INSTANCE> instances;
 		std::mt19937 engine(std::random_device{}());
 		std::uniform_real_distribution<float> dist(0, 2*PI);
 
-		for (int i = 500; i < 2000; i += 200) {
-			for (int j = -1800; j < 2000; j += 200) {
-				instances.push_back({ Matrix::GetTranslationMatrix(i,0,j) * Matrix::GetRotationY(dist(engine))});
+		int interval = 200;
+		for (int i = 500; i < 2000; i += interval) {
+			for (int j = -2000+interval; j < 2000; j += interval) {
+				instances.push_back({ Matrix::GetTranslationMatrix(j,0,-i) * Matrix::GetRotationY(dist(engine))});
 			}
 		}
 		mesh.SetInstances(core, instances);
