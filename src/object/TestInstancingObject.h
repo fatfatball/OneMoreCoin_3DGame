@@ -19,7 +19,7 @@ public:
 		: BaseObject(windowPtr, scenePtr) {
 		this->core = core;
 		mesh.Create(core, "./Models/banana1.gem", shaderManager, psoManager, textures, "testInstancing",
-			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt");
+			"./shaders/InstancingStaticVs.txt", "./shaders/AlphaTestPS.txt", 256);
 		std::vector<INSTANCE> instances;
 		std::mt19937 engine(std::random_device{}());
 		std::uniform_real_distribution<float> dist(0, 2*PI);
