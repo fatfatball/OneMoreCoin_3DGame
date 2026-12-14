@@ -143,11 +143,11 @@ public:
 	}
 
 	/// <summary>
-	/// gets the bone's local transform, needs to be used like:
+	/// gets the bone's global transform, needs to be used like:
 	/// attachmentTransform * boneTransform * attachmentOffset
 	/// </summary>
 	/// <param name="name">bone name</param>
-	/// <returns>the bone's local transform</returns>
+	/// <returns>the bone's global transform</returns>
 	Matrix GetBoneAttachmentMatrix(const std::string& name) const {
 		int index = GetBoneIndex(name);
 		if (index < 0) {

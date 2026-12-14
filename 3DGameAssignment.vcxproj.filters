@@ -185,7 +185,7 @@
     <ClInclude Include="src\geom\Cylinder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\math\MeshAttachment.h">
+    <ClInclude Include="src\geom\MeshAttachment.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\geom\BaseMeshObj.h">

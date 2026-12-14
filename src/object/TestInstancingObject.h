@@ -28,6 +28,7 @@ public:
 		for (int i = 500; i < 2000; i += interval) {
 			for (int j = -2000+interval; j < 2000; j += interval) {
 				instances.push_back({ Matrix::GetTranslationMatrix(j,0,-i) * Matrix::GetRotationY(dist(engine))});
+				//instances.push_back({ Matrix::GetTranslationMatrix(j,0,-i)});
 			}
 		}
 		mesh.SetInstances(core, instances);

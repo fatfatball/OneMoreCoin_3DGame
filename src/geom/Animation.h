@@ -18,9 +18,10 @@ public:
 			interpolationFact, &skeleton, boneIndex);
 	}
 
-	void CalcFinalTransforms(Matrix* matrices) {
+	void CalcFinalTransforms(Matrix* matrices, Matrix* boneGlobals) {
 		for (int i = 0; i < BonesSize(); ++i) {
 			matrices[i] = matrices[i] * skeleton.bones[i].offset * skeleton.globalInverse;
+			boneGlobals[i] = boneGlobals[i] * skeleton.globalInverse;
 		}
 	}
 

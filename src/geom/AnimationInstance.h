@@ -47,6 +47,6 @@ public:
 			matrices[i] = animation->InterpolateBoneToGlobal(name, matrices, frame, interpolationFact, i);
 			boneGlobals[i] = matrices[i];
 		}
-		animation->CalcFinalTransforms(matrices);
+		animation->CalcFinalTransforms(matrices, boneGlobals);
 	}
 };

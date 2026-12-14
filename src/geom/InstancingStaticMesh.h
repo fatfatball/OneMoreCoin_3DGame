@@ -125,6 +125,7 @@ public:
 			mesh->CleanUp();
 		}
 		if (instanceBuffer) {
+			instanceBuffer->Unmap(0, nullptr);
 			instanceBuffer->Release();
 		}
 	}

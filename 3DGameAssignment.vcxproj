@@ -207,7 +207,7 @@
     <ClInclude Include="src\object\TestPhysicalObject.h" />
     <ClInclude Include="src\object\TestPhysicalObject2.h" />
     <ClInclude Include="src\scene\BaseObject.h" />
-    <ClInclude Include="src\math\MeshAttachment.h" />
+    <ClInclude Include="src\geom\MeshAttachment.h" />
     <ClInclude Include="src\core\Lighting.h" />
     <ClInclude Include="src\scene\physics\BaseCollisionShape.h" />
     <ClInclude Include="src\scene\physics\BasePhysicalObject.h" />
