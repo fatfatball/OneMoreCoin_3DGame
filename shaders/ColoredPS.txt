@@ -2,23 +2,37 @@ cbuffer LightingBuffer : register(b1) {
 	float4 sunDirectionIntensity;
 	float4 sunColor;
 	float4 skyColorIntensity;
+	float4 cameraPos;
 };
 
 struct PS_INPUT {
 	float4 Pos : SV_POSITION;
+	float3 WorldPos : WORLDPOS;
 	float3 Normal : NORMAL;
 	float4 Color : COLOR;
 };
 
+static const float PI = 3.1415926f;
+static const float shininess = 16.0f;
+
 float4 PS(PS_INPUT input) : SV_Target0 {
 	float4 albedo = input.Color;
 
-	float3 lightDir = normalize(sunDirectionIntensity.xyz);
-	float NdotL = saturate(dot(input.Normal, lightDir));
-	float3 sun = sunColor.rgb * (NdotL * sunDirectionIntensity.w);
+	float3 L = normalize(sunDirectionIntensity.xyz);
+	float3 V = normalize(cameraPos.xyz - input.WorldPos);
+	float3 H = normalize(L + V);
+	float3 N = normalize(input.Normal);
 
+	float NdotL = saturate(dot(N, L));
+	float NdotH = saturate(dot(N, H));
+
+	float spec = (shininess + 8.0f) / (8.0f * PI) * pow(NdotH, shininess);
+
+	float3 diffuse = albedo.rgb / PI * NdotL;
+	float3 specular = sunColor.rgb * spec * NdotL;
 	float3 ambient = skyColorIntensity.rgb * skyColorIntensity.w;
 
-	float3 lit = albedo.rgb * (sun + ambient);
+	float3 lit = (diffuse + specular) * sunColor.rgb * sunDirectionIntensity.w 
+		+ albedo.rgb * ambient;
 	return float4(lit.rgb, 1.0);
 }

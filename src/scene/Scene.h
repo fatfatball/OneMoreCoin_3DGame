@@ -86,7 +86,7 @@ public:
 		core->BeginFrame();
 		core->BeginRenderPass();
 
-		core->SetLighting(light.BuildLightingConstants());
+		core->SetLighting(light.BuildLightingConstants(camera.globalPosition));
 
 		Matrix renderMatrix;
 		for (auto& obj : objects) {

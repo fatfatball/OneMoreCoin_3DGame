@@ -165,7 +165,7 @@ void Core::Create(const HWND& hwnd, const int& width, const int& height) {
 	rootParameterLighting.ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
 	rootParameterLighting.Descriptor.ShaderRegister = 1; // Register(b1)
 	rootParameterLighting.Descriptor.RegisterSpace = 0;
-	rootParameterLighting.Constants.Num32BitValues = 12;
+	rootParameterLighting.Constants.Num32BitValues = 16;
 	rootParameterLighting.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
 	parameters.push_back(rootParameterLighting);
 
@@ -273,7 +273,7 @@ void Core::UploadResource(ID3D12Resource* dstResource, const void* data, unsigne
 }
 
 void Core::SetLighting(const LightingConstants& constants) {
-	GetCommandList()->SetGraphicsRoot32BitConstants(3, 12, &constants, 0);
+	GetCommandList()->SetGraphicsRoot32BitConstants(3, 16, &constants, 0);
 }
 
 void Core::CleanUp() {

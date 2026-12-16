@@ -6,33 +6,47 @@ cbuffer LightingBuffer : register(b1) {
 	float4 sunDirectionIntensity;
 	float4 sunColor;
 	float4 skyColorIntensity;
+	float4 cameraPos;
 };
 
 struct PS_INPUT {
 	float4 Pos : SV_POSITION;
+	float3 WorldPos : WORLDPOS;
 	float3 Normal : NORMAL;
 	float4 Tangent : TANGENT;
 	float2 TexCoords : TEXCOORD;
 };
 
+static const float PI = 3.1415926f;
+static const float shininess = 16.0f;
+
 float4 PS(PS_INPUT input) : SV_Target0 {
 	float4 albedo = tex.Sample(samplerLinear, input.TexCoords);
 
-	float3 N = normalize(input.Normal);
+	float3 N0 = normalize(input.Normal);
 	float3 T = input.Tangent.xyz;
-	T = normalize(T - N * dot(N, T));
-	float3 B = cross(N, T) * input.Tangent.w;
+	T = normalize(T - N0 * dot(N0, T));
+	float3 B = cross(N0, T) * input.Tangent.w;
 	B = normalize(B);
 
 	float3 nTex = normalTex.Sample(samplerLinear, input.TexCoords).xyz * 2.0f - 1.0f;
-	float3 nWorld = normalize(T * nTex.x + B * nTex.y + N * nTex.z);
+	float3 nWorld = normalize(T * nTex.x + B * nTex.y + N0 * nTex.z);
+	
+	float3 L = normalize(sunDirectionIntensity.xyz);
+	float3 V = normalize(cameraPos.xyz - input.WorldPos);
+	float3 H = normalize(L + V);
+	float3 N = normalize(nWorld);
 
-	float3 lightDir = normalize(sunDirectionIntensity.xyz);
-	float NdotL = saturate(dot(nWorld, lightDir));
-	float3 sun = sunColor.rgb * (NdotL * sunDirectionIntensity.w);
+	float NdotL = saturate(dot(N, L));
+	float NdotH = saturate(dot(N, H));
 
+	float spec = (shininess + 8.0f) / (8.0f * PI) * pow(NdotH, shininess);
+
+	float3 diffuse = albedo.rgb / PI * NdotL;
+	float3 specular = sunColor.rgb * spec * NdotL;
 	float3 ambient = skyColorIntensity.rgb * skyColorIntensity.w;
 
-	float3 lit = albedo.rgb * (sun + ambient);
+	float3 lit = (diffuse + specular) * sunColor.rgb * sunDirectionIntensity.w 
+		+ albedo.rgb * ambient;
 	return float4(lit.rgb, 1.0);
 }
