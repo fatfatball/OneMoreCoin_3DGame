@@ -51,12 +51,12 @@ int WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	//std::mt19937 engine(std::random_device{}());
 	//std::uniform_real_distribution<float> dist(0, 2 * PI);
 
-	//int interval = 25;
+	//int interval = 75;
 	//for (int i = 500; i < 2000; i += interval) {
 	//	for (int j = -2000 + interval; j < 2000; j += interval) {
 	//		auto testObj = std::make_unique<TestObject>(
 	//			&c, &win, &scene, &shaderManager, &psoManager, &textureManager,
-	//			std::to_string(i) + std::to_string(j));
+	//			std::to_string(i) + " " + std::to_string(j));
 	//		testObj->transform.rotation = { Vector3(0,1,0), dist(engine) };
 	//		testObj->prevTransform.rotation = testObj->transform.rotation;
 	//		testObj->TeleportTo({ (float)j,0,(float) - i});
